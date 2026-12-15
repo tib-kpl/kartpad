@@ -1,4 +1,4 @@
-# The ready-to-play game pack built into our APK. It is built from the maintainer's own disc
+# Example: copy to android/bundled-pack.txt to bundle a game pack into the APK built by CI. Do not do this for a public repository: the pack is game code translated from a disc.
 # with tools/pack-builder (a Linux container) against this repository's sources, and
 # stored as the asset of a "pack-<fingerprint prefix>" pre-release. CI downloads it, checks
 # its SHA-256, and the app build checks that its interface fingerprint matches the app's.

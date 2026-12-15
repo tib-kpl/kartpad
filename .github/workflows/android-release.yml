@@ -1,6 +1,6 @@
 name: Android release
-# Every commit on main builds the publishable Android app (the same ready-to-play app as the official
-# release: its game pack is built in) and publishes it as a normal GitHub release, signed with the
+# Every commit on main builds the publishable Android app (without any game code: each player
+# adds their own game pack once; an optional android/bundled-pack.txt bundles one) and publishes it as a normal GitHub release, signed with the
 # private release key held in repository secrets:
 #   KARTPAD_ANDROID_KEYSTORE_B64, KARTPAD_ANDROID_PASSWORD, KARTPAD_ANDROID_KEY_ALIAS
 # Two independent jobs build it, on Linux and on macOS arm64 (the macOS pool is often
@@ -95,14 +95,15 @@ jobs:
         with:
           path: ~/.gradle/caches
           key: gradle-linux-${{ hashFiles('android/build.gradle.kts', 'android/app/build.gradle.kts') }}
-      - name: Game pack
+      - name: Game pack (only when android/bundled-pack.txt exists)
+        if: ${{ hashFiles('android/bundled-pack.txt') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci-fetch-official-pack.sh
       - name: Build the release bundle
         env:
           KARTPAD_ANDROID_PACKAGE_FORMAT: aab
-          KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_ALLOW_GAME_PACK: ${{ hashFiles('android/bundled-pack.txt') != '' && '1' || '0' }}
           KARTPAD_ANDROID_BUILD_WIICOMPILED: '1'
         run: scripts/build-android-app.sh build/android-app
       - name: Diagnose a failed build
@@ -119,7 +120,7 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
           KARTPAD_ANDROID_KEY_ALIAS: ${{ secrets.KARTPAD_ANDROID_KEY_ALIAS }}
           KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
-          KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_ALLOW_GAME_PACK: ${{ hashFiles('android/bundled-pack.txt') != '' && '1' || '0' }}
         run: scripts/ci-sign-android.sh
       - name: Keep the APK as an artifact
         uses: actions/upload-artifact@v4
@@ -165,14 +166,15 @@ jobs:
           key: android-toolchain-${{ hashFiles('scripts/android-toolchain-versions.sh', 'dependencies.lock.json', 'android/build.gradle.kts') }}
       - name: Bootstrap pinned Android host
         run: scripts/bootstrap-android-host.sh
-      - name: Game pack
+      - name: Game pack (only when android/bundled-pack.txt exists)
+        if: ${{ hashFiles('android/bundled-pack.txt') != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci-fetch-official-pack.sh
       - name: Build the release bundle
         env:
           KARTPAD_ANDROID_PACKAGE_FORMAT: aab
-          KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_ALLOW_GAME_PACK: ${{ hashFiles('android/bundled-pack.txt') != '' && '1' || '0' }}
           KARTPAD_ANDROID_BUILD_WIICOMPILED: '1'
         run: scripts/build-android-app.sh build/android-app
       - name: Sign and audit the APK
@@ -180,7 +182,7 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
           KARTPAD_ANDROID_KEY_ALIAS: ${{ secrets.KARTPAD_ANDROID_KEY_ALIAS }}
           KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
-          KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_ALLOW_GAME_PACK: ${{ hashFiles('android/bundled-pack.txt') != '' && '1' || '0' }}
         run: scripts/ci-sign-android.sh
       - name: Publish to the release
         env:
