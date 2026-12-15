@@ -3,6 +3,9 @@ name: Android release
 # their own pack) and publishes it as a normal GitHub release, signed with the
 # private release key held in repository secrets:
 #   KARTPAD_ANDROID_KEYSTORE_B64, KARTPAD_ANDROID_PASSWORD, KARTPAD_ANDROID_KEY_ALIAS
+# Two independent jobs build it, on Linux and on macOS arm64 (the macOS pool is often
+# out of capacity). Whichever finishes first uploads the APK to the release; the
+# other one leaves an existing APK alone.
 on:
   push:
     branches: [main]
@@ -10,10 +13,92 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: android-release
+  group: android-release-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  build:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KARTPAD_ANDROID_BUILD_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep ninja-build
+      - name: Pinned Dolphin reference checkout
+        run: |
+          set -eu
+          mkdir -p ref/upstream
+          git clone --recurse-submodules https://github.com/dolphin-emu/dolphin.git ref/upstream/dolphin
+          git -C ref/upstream/dolphin checkout 4f8af23db516d8b6e9cd00e7b261a65b026514a8
+          git -C ref/upstream/dolphin submodule update --init --recursive
+      - name: Pinned JDK in the layout the scripts expect
+        run: |
+          set -eu
+          source scripts/android-toolchain-versions.sh
+          root=".android-bootstrap/jdk-$KARTPAD_ANDROID_JDK_VERSION"
+          mkdir -p "$root/Contents"
+          url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz"
+          curl -fsSL "$url" -o "$RUNNER_TEMP/jdk.tar.gz"
+          mkdir -p "$RUNNER_TEMP/jdk"
+          tar -xzf "$RUNNER_TEMP/jdk.tar.gz" -C "$RUNNER_TEMP/jdk" --strip-components=1
+          mv "$RUNNER_TEMP/jdk" "$root/Contents/Home"
+          "$root/Contents/Home/bin/java" -version
+      - name: Pinned Android SDK packages
+        run: |
+          set -eu
+          source scripts/android-toolchain-versions.sh
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          "$sdkmanager" "platform-tools" "platforms;android-$KARTPAD_ANDROID_COMPILE_SDK" \
+            "build-tools;$KARTPAD_ANDROID_BUILD_TOOLS" "ndk;$KARTPAD_ANDROID_NDK" \
+            "cmake;$KARTPAD_ANDROID_CMAKE"
+          # The scripts look for the macOS NDK host directory name.
+          ln -s linux-x86_64 "$sdk/ndk/$KARTPAD_ANDROID_NDK/toolchains/llvm/prebuilt/darwin-x86_64"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+      - name: BSD stat compatibility
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/shim"
+          cat > "$RUNNER_TEMP/shim/stat" <<'SHIM'
+          #!/bin/bash
+          if [[ "${1:-}" == -f ]]; then
+            fmt="${2//%z/%s}"
+            shift 2
+            exec /usr/bin/stat -c "$fmt" "$@"
+          fi
+          exec /usr/bin/stat "$@"
+          SHIM
+          chmod +x "$RUNNER_TEMP/shim/stat"
+          echo "$RUNNER_TEMP/shim" >> "$GITHUB_PATH"
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches
+          key: gradle-linux-${{ hashFiles('android/build.gradle.kts', 'android/app/build.gradle.kts') }}
+      - name: Build the release bundle
+        env:
+          KARTPAD_ANDROID_PACKAGE_FORMAT: aab
+        run: scripts/build-android-app.sh build/android-app
+      - name: Sign and audit the APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
+          KARTPAD_ANDROID_KEY_ALIAS: ${{ secrets.KARTPAD_ANDROID_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
+        run: scripts/ci-sign-android.sh
+      - name: Publish to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci-publish-android.sh
+
+  macos:
     runs-on: macos-15
     timeout-minutes: 120
     steps:
@@ -53,29 +138,8 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
           KARTPAD_ANDROID_KEY_ALIAS: ${{ secrets.KARTPAD_ANDROID_KEY_ALIAS }}
           KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
-        run: |
-          set -eu
-          secrets_dir="$RUNNER_TEMP/signing"
-          mkdir -p "$secrets_dir"
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$secrets_dir/release.jks"
-          printf '%s' "$KEYSTORE_PASSWORD" > "$secrets_dir/password.txt"
-          export KARTPAD_ANDROID_KEYSTORE="$secrets_dir/release.jks"
-          export KARTPAD_ANDROID_PASSWORD_FILE="$secrets_dir/password.txt"
-          version="$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
-          bundle="$(find build/android-app -name app-release.aab | head -n 1)"
-          mkdir -p dist
-          scripts/derive-android-release-apk.sh "$bundle" "dist/KartPad-v${version}-android.apk"
-          rm -rf "$secrets_dir"
-          (cd dist && shasum -a 256 *.apk > SHA256SUMS)
-      - name: Publish the release
+        run: scripts/ci-sign-android.sh
+      - name: Publish to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          version="$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
-          tag="v${version}-${GITHUB_SHA::7}"
-          gh release create "$tag" dist/*.apk dist/SHA256SUMS \
-            --target "$GITHUB_SHA" \
-            --title "KartPad ${version} (${GITHUB_SHA::7})" \
-            --latest \
-            --notes "Automatic build of ${GITHUB_SHA}. Android app without game pack: add your own pack built from your disc."
+        run: scripts/ci-publish-android.sh
