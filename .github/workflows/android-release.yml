@@ -95,7 +95,7 @@ jobs:
         with:
           path: ~/.gradle/caches
           key: gradle-linux-${{ hashFiles('android/build.gradle.kts', 'android/app/build.gradle.kts') }}
-      - name: Official game pack
+      - name: Game pack
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci-fetch-official-pack.sh
@@ -165,7 +165,7 @@ jobs:
           key: android-toolchain-${{ hashFiles('scripts/android-toolchain-versions.sh', 'dependencies.lock.json', 'android/build.gradle.kts') }}
       - name: Bootstrap pinned Android host
         run: scripts/bootstrap-android-host.sh
-      - name: Official game pack
+      - name: Game pack
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci-fetch-official-pack.sh
