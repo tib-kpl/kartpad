@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="srv_cancel_77df">Annuler</string>
+    <string name="srv_could_not_save_the_setting_d9eb">Impossible d\'enregistrer le réglage.</string>
+    <string name="srv_enter_a_hostname_or_ipv_c9cb">Saisissez un nom d\'hôte ou une adresse IPv4, sans schéma, port ni chemin.</string>
+    <string name="srv_experimental_server_settings_3f34">Réglages du serveur expérimental</string>
+    <string name="srv_hostname_or_ipv_address_6ff6">Nom d\'hôte ou adresse IPv4</string>
+    <string name="srv_requires_an_already_running_compatible_9910">Nécessite un service Wii compatible déjà en cours d\'exécution — pas l\'app d\'un autre joueur ni un serveur web générique. Seuls les hôtes de services de jeu Wii sont redirigés. Le service privé de confiance utilise du texte clair hérité ; le TLS sans rapport reste validé. Fermez complètement KartPad depuis les applications récentes puis rouvrez-le pour appliquer. Cela ne restaure pas le Nintendo WFC d\'origine et ne fournit pas de salons natifs.</string>
+    <string name="srv_retro_rewind_already_connects_to_df0e">Retro Rewind se connecte déjà à Retro WFC. Ceci ne sert que pour votre propre serveur Wii ; touchez Utiliser la valeur par défaut.</string>
+    <string name="srv_save_for_next_launch_b981">Enregistrer pour le prochain lancement</string>
+    <string name="srv_use_default_e145">Utiliser la valeur par défaut</string>
+</resources>

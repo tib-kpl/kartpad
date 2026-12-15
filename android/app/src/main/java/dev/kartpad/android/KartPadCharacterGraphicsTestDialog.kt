@@ -8,20 +8,20 @@ internal object KartPadCharacterGraphicsTestDialog {
         val modes = KartPadCharacterGraphicsTest.Mode.entries
         var selected = KartPadCharacterGraphicsTest.mode(context)
         AlertDialog.Builder(context)
-            .setTitle("Character Graphics Test")
+            .setTitle(context.getString(R.string.cgt_character_graphics_test_4abd))
             .setSingleChoiceItems(modes.map { it.label }.toTypedArray(), modes.indexOf(selected)) { _, which ->
                 selected = modes[which]
             }
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Save") { _, _ ->
+            .setNegativeButton(context.getString(R.string.cgt_cancel_77df), null)
+            .setPositiveButton(context.getString(R.string.cgt_save_efc0)) { _, _ ->
                 val saved = KartPadCharacterGraphicsTest.setMode(context, selected)
                 AlertDialog.Builder(context)
-                    .setTitle(if (saved) "Restart Required" else "Setting Not Saved")
+                    .setTitle(if (saved) context.getString(R.string.cgt_restart_required_f42e) else context.getString(R.string.cgt_setting_not_saved_f66a))
                     .setMessage(if (saved)
-                        "Saved: ${selected.label}. Fully close KartPad and reopen it before checking the same character screen. These options are for characters that appear broken or stretched, mostly on Snapdragon phones. They are experimental and may run slower. If characters look wrong or the game misbehaves, choose Automatic." +
+                        context.getString(R.string.cgt_saved_fully_close_kartpad_and_dfda, selected.label) +
                             (if (KartPadNativeRuntime.engine(context.filesDir) == KartPadNativeRuntime.WIICOMPILED)
-                                "\n\nYou're using the WiiCompiled 0.9 (Beta) graphics engine. It only uses the native uniform buffers part of these options; the rest apply to Classic." else "")
-                    else "The previous setting is unchanged. Please try again.")
+                                context.getString(R.string.cgt_you_re_using_the_wiicompiled_d521) else "")
+                    else context.getString(R.string.cgt_the_previous_setting_is_unchanged_7fbe))
                     .setPositiveButton("OK", null).show()
             }.show()
     }

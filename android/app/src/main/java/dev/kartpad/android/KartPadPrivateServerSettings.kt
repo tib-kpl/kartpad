@@ -27,23 +27,23 @@ internal object KartPadPrivateServerSettings {
     fun show(activity: Activity) {
         val field = EditText(activity).apply {
             isSingleLine = true
-            hint = "Hostname or IPv4 address"
+            hint = activity.getString(R.string.srv_hostname_or_ipv_address_6ff6)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
             setText(preferences(activity).getString("host", ""))
         }
         val dialog = AlertDialog.Builder(activity)
-            .setTitle("Experimental Server Settings")
-            .setMessage("Requires an already-running compatible Wii service—not another player's app or a generic web server. Only Wii game-service hosts are redirected. The trusted private service uses legacy plaintext; unrelated TLS stays validated. Fully close KartPad from Recents and reopen to apply. This does not restore Original Nintendo WFC or provide native rooms.")
+            .setTitle(activity.getString(R.string.srv_experimental_server_settings_3f34))
+            .setMessage(activity.getString(R.string.srv_requires_an_already_running_compatible_9910))
             .setView(field)
-            .setNegativeButton("Cancel", null)
-            .setNeutralButton("Use Default") { _, _ -> preferences(activity).edit().remove("host").commit() }
-            .setPositiveButton("Save for Next Launch", null).create()
+            .setNegativeButton(activity.getString(R.string.srv_cancel_77df), null)
+            .setNeutralButton(activity.getString(R.string.srv_use_default_e145)) { _, _ -> preferences(activity).edit().remove("host").commit() }
+            .setPositiveButton(activity.getString(R.string.srv_save_for_next_launch_b981), null).create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val host = field.text.toString().trim()
-                if (publicServiceHost(host)) { field.error = "Retro Rewind already connects to Retro WFC. This is only for your own Wii server; tap Use Default." }
-                else if (!validHost(host)) { field.error = "Enter a hostname or IPv4 address, without a scheme, port or path." }
-                else if (!preferences(activity).edit().putString("host", host).commit()) { field.error = "Could not save the setting." }
+                if (publicServiceHost(host)) { field.error = activity.getString(R.string.srv_retro_rewind_already_connects_to_df0e) }
+                else if (!validHost(host)) { field.error = activity.getString(R.string.srv_enter_a_hostname_or_ipv_c9cb) }
+                else if (!preferences(activity).edit().putString("host", host).commit()) { field.error = activity.getString(R.string.srv_could_not_save_the_setting_d9eb) }
                 else dialog.dismiss()
             }
         }

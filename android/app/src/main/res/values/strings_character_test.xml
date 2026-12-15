@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cgt_cancel_77df">Cancel</string>
+    <string name="cgt_character_graphics_test_4abd">Character Graphics Test</string>
+    <string name="cgt_restart_required_f42e">Restart Required</string>
+    <string name="cgt_save_efc0">Save</string>
+    <string name="cgt_saved_fully_close_kartpad_and_dfda">Saved: %1$s. Fully close KartPad and reopen it before checking the same character screen. These options are for characters that appear broken or stretched, mostly on Snapdragon phones. They are experimental and may run slower. If characters look wrong or the game misbehaves, choose Automatic.</string>
+    <string name="cgt_setting_not_saved_f66a">Setting Not Saved</string>
+    <string name="cgt_the_previous_setting_is_unchanged_7fbe">The previous setting is unchanged. Please try again.</string>
+    <string name="cgt_you_re_using_the_wiicompiled_d521">\n\nYou\'re using the WiiCompiled 0.9 (Beta) graphics engine. It only uses the native uniform buffers part of these options; the rest apply to Classic.</string>
+</resources>

@@ -179,9 +179,9 @@ internal object KartPadShaderPrecompile {
     fun menuDetail(context: Context): String {
         val budget = budgetForMemory(deviceTotalMemoryBytes(context))
         return if (budget.lowMemoryCapped) {
-            "Builds saved shaders on a loading screen at launch to reduce menu and race stutters. Capped at ${budget.maxShaders} on phones under 6 GB RAM. Next launch."
+            context.getString(R.string.shd_builds_saved_shaders_on_a_5333, budget.maxShaders)
         } else {
-            "Builds saved shaders on a loading screen at launch to reduce menu and race stutters (up to ${budget.maxShaders} on this phone). Next launch."
+            context.getString(R.string.shd_builds_saved_shaders_on_a_e135, budget.maxShaders)
         }
     }
 

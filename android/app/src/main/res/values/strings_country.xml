@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cty_back_b52b">Back</string>
+    <string name="cty_country_now_63fb">Country (now: %1$s)</string>
+    <string name="cty_use_phone_s_region_72de">Use Phone\'s Region</string>
+</resources>

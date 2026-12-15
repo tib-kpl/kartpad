@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shd_builds_saved_shaders_on_a_5333">Builds saved shaders on a loading screen at launch to reduce menu and race stutters. Capped at %1$s on phones under 6 GB RAM. Next launch.</string>
+    <string name="shd_builds_saved_shaders_on_a_e135">Builds saved shaders on a loading screen at launch to reduce menu and race stutters (up to %1$s on this phone). Next launch.</string>
+</resources>

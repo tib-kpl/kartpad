@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cgt_cancel_77df">Annuler</string>
+    <string name="cgt_character_graphics_test_4abd">Test des graphismes des personnages</string>
+    <string name="cgt_restart_required_f42e">Redémarrage nécessaire</string>
+    <string name="cgt_save_efc0">Enregistrer</string>
+    <string name="cgt_saved_fully_close_kartpad_and_dfda">Enregistré : %1$s. Fermez complètement KartPad et rouvrez-le avant de revérifier le même écran de personnages. Ces options sont pour les personnages qui apparaissent cassés ou étirés, surtout sur les téléphones Snapdragon. Elles sont expérimentales et peuvent ralentir le jeu. Si les personnages semblent anormaux ou si le jeu se comporte mal, choisissez Automatique.</string>
+    <string name="cgt_setting_not_saved_f66a">Réglage non enregistré</string>
+    <string name="cgt_the_previous_setting_is_unchanged_7fbe">Le réglage précédent est inchangé. Veuillez réessayer.</string>
+    <string name="cgt_you_re_using_the_wiicompiled_d521">\n\nVous utilisez le moteur graphique WiiCompiled 0.9 (bêta). Il n\'utilise que la partie « tampons uniformes natifs » de ces options ; le reste s\'applique au moteur classique.</string>
+</resources>

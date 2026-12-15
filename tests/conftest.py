@@ -15,7 +15,7 @@ import pytest
 _REPO = Path(__file__).resolve().parent.parent
 _JAVA = _REPO / "android/app/src/main/java"
 _STRINGS_DIR = _REPO / "android/app/src/main/res/values"
-_REFERENCE = re.compile(r"getString\(R\.string\.((?:gm|gd|rr|pr|option)_\w+)")
+_REFERENCE = re.compile(r"getString\(R\.string\.((?:gm|gd|rr|pr|gpu|srv|cgt|cty|shd|option)_\w+)")
 
 _original_read_text = Path.read_text
 

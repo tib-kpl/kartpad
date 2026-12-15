@@ -58,12 +58,12 @@ internal object KartPadCountrySetting {
 
     fun show(activity: Activity, onChanged: () -> Unit) {
         val codes = SUPPORTED.sortedBy { name(it) }
-        val labels = (listOf("Use Phone's Region") + codes.map { name(it) }).toTypedArray()
+        val labels = (listOf(activity.getString(R.string.cty_use_phone_s_region_72de)) + codes.map { name(it) }).toTypedArray()
         val saved = preferences(activity).getString("country", null)
         val selected = if (supported(saved)) codes.indexOf(saved!!.uppercase(Locale.ROOT)) + 1 else 0
         val now = current(activity)?.let { name(it) } ?: "none"
         AlertDialog.Builder(activity)
-            .setTitle("Country (now: $now)")
+            .setTitle(activity.getString(R.string.cty_country_now_63fb, now))
             .setSingleChoiceItems(labels, selected) { dialog, which ->
                 val edit = preferences(activity).edit()
                 if (which == 0) edit.remove("country") else edit.putString("country", codes[which - 1])
@@ -71,7 +71,7 @@ internal object KartPadCountrySetting {
                 dialog.dismiss()
                 onChanged()
             }
-            .setNegativeButton("Back", null)
+            .setNegativeButton(activity.getString(R.string.cty_back_b52b), null)
             .show()
     }
 }

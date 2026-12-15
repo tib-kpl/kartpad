@@ -100,8 +100,8 @@ internal object KartPadGpuDriverSettings {
     fun menuDetail(context: Context): String {
         // Missing characters on Qualcomm's 512.762 drivers have only been fixed by a custom driver (#104).
         val name = selected(context)?.name
-            ?: return "Phone's driver. Add Turnip here if characters are missing."
-        return if (loadProblem(context) != null) "Phone's driver ($name didn't load)" else name
+            ?: return context.getString(R.string.gpu_phone_s_driver_add_turnip_9f97)
+        return if (loadProblem(context) != null) context.getString(R.string.gpu_phone_s_driver_didn_t_a186, name) else name
     }
 
     /** For problem reports: what actually ran, not just what was chosen. */
@@ -178,17 +178,14 @@ internal object KartPadGpuDriverSettings {
         preferences.edit().putBoolean(RUNS_NOW_NOTICE, true).apply()
         if (driver == null) return false
         AlertDialog.Builder(activity)
-            .setTitle("Your GPU driver now runs")
-            .setMessage("You chose ${driver.name} as your GPU driver. Before KartPad 0.8.9, a bug meant chosen " +
-                "drivers never loaded and the game always used the phone's driver. Now ${driver.name} really runs.\n\n" +
-                "If characters, tracks or the whole picture look wrong, or the game stops with a renderer error, " +
-                "use the phone's driver. You can change this anytime in ⋯ → Speed & Graphics → GPU Driver.")
-            .setPositiveButton("Use Phone's Driver") { _, _ ->
+            .setTitle(activity.getString(R.string.gpu_your_gpu_driver_now_runs_9313))
+            .setMessage(activity.getString(R.string.gpu_you_chose_as_your_gpu_4a98, driver.name, driver.name))
+            .setPositiveButton(activity.getString(R.string.gpu_use_phone_s_driver_2eaf)) { _, _ ->
                 if (!select(activity, null)) {
-                    Toast.makeText(activity, "The driver choice could not be saved.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(activity, activity.getString(R.string.gpu_the_driver_choice_could_not_d0fe), Toast.LENGTH_LONG).show()
                 }
             }
-            .setNegativeButton("Keep ${driver.name}", null)
+            .setNegativeButton(activity.getString(R.string.gpu_keep_521b, driver.name), null)
             // A choice is required: dismissing it shouldn't silently keep a driver never seen working.
             .setCancelable(false)
             .show()
@@ -234,31 +231,31 @@ internal object KartPadGpuDriverSettings {
         val gpu = runCatching { KartPadPhoneAdviceDialog.gpu() }.getOrNull()
         val header = KartPadGpuDriverCatalog.headerSummary(gpu, current?.name, problem)
         var choice = drivers.indexOfFirst { it.dir == current?.dir } + 1
-        val labels = (listOf("Phone's Driver (Default)") +
+        val labels = (listOf(activity.getString(R.string.gpu_phone_s_driver_default_a85e)) +
             drivers.map { driver ->
                 listOfNotNull(
                     driver.name,
                     driver.details.ifBlank { null },
-                    if (driver.dir == current?.dir && problem != null) "Didn't load last start ($problem)" else null,
+                    if (driver.dir == current?.dir && problem != null) activity.getString(R.string.gpu_didn_t_load_last_start_09bd, problem) else null,
                 ).joinToString("\n")
             }).toTypedArray()
         AlertDialog.Builder(activity)
-            .setTitle("GPU Driver (Snapdragon)")
+            .setTitle(activity.getString(R.string.gpu_gpu_driver_snapdragon_0002))
             .setCustomTitle(android.widget.TextView(activity).apply {
-                text = "GPU Driver (Snapdragon)\n$header"
+                text = activity.getString(R.string.gpu_gpu_driver_snapdragon_09d0, header)
                 textSize = 15f
                 setPadding(48, 36, 48, 12)
             })
             .setSingleChoiceItems(labels, choice) { _, which -> choice = which }
-            .setNeutralButton(if (drivers.isEmpty()) "Add Driver…" else "Add / Manage…") { _, _ ->
+            .setNeutralButton(if (drivers.isEmpty()) activity.getString(R.string.gpu_add_driver_0ad4) else activity.getString(R.string.gpu_add_manage_98a1)) { _, _ ->
                 showAddOrManageDriver(activity, drivers.isNotEmpty(), onChanged)
             }
-            .setNegativeButton("Back", null)
-            .setPositiveButton("Save") { _, _ ->
+            .setNegativeButton(activity.getString(R.string.gpu_back_b52b), null)
+            .setPositiveButton(activity.getString(R.string.gpu_save_efc0)) { _, _ ->
                 val driver = drivers.getOrNull(choice - 1)
                 if (driver?.dir == current?.dir) return@setPositiveButton
                 if (!select(activity, driver)) {
-                    Toast.makeText(activity, "The driver choice could not be saved.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(activity, activity.getString(R.string.gpu_the_driver_choice_could_not_d0fe), Toast.LENGTH_LONG).show()
                     return@setPositiveButton
                 }
                 onChanged()
@@ -268,31 +265,31 @@ internal object KartPadGpuDriverSettings {
 
     private fun showAddOrManageDriver(activity: Activity, hasInstalled: Boolean, onChanged: () -> Unit) {
         val items = buildList {
-            add("Download a Driver…")
-            add("Install from a .zip File…")
-            if (hasInstalled) add("Remove an Installed Driver…")
-            add("Clear Vulkan Driver Cache")
+            add(activity.getString(R.string.gpu_download_a_driver_1d04))
+            add(activity.getString(R.string.gpu_install_from_a_zip_file_1943))
+            if (hasInstalled) add(activity.getString(R.string.gpu_remove_an_installed_driver_aca0))
+            add(activity.getString(R.string.gpu_clear_vulkan_driver_cache_2a21))
         }.toTypedArray()
         AlertDialog.Builder(activity)
-            .setTitle("GPU Driver Tools")
+            .setTitle(activity.getString(R.string.gpu_gpu_driver_tools_b81b))
             .setItems(items) { _, which ->
                 when (items[which]) {
-                    "Download a Driver…" -> showSources(activity, onChanged)
-                    "Install from a .zip File…" -> pickZip(activity)
-                    "Remove an Installed Driver…" -> showRemoveDriver(activity, onChanged)
-                    "Clear Vulkan Driver Cache" -> {
+                    activity.getString(R.string.gpu_download_a_driver_1d04) -> showSources(activity, onChanged)
+                    activity.getString(R.string.gpu_install_from_a_zip_file_1943) -> pickZip(activity)
+                    activity.getString(R.string.gpu_remove_an_installed_driver_aca0) -> showRemoveDriver(activity, onChanged)
+                    activity.getString(R.string.gpu_clear_vulkan_driver_cache_2a21) -> {
                         val cleared = KartPadVulkanOptions.clearVulkanDriverCache(activity.cacheDir)
                         val message = if (cleared > 0) {
-                            "Cleared Vulkan driver cache ($cleared files). KartPad will rebuild pipelines cleanly on next start."
+                            activity.getString(R.string.gpu_cleared_vulkan_driver_cache_files_b55d, cleared)
                         } else {
-                            "Vulkan driver cache is already empty."
+                            activity.getString(R.string.gpu_vulkan_driver_cache_is_already_da29)
                         }
                         Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
                         show(activity, onChanged)
                     }
                 }
             }
-            .setNegativeButton("Back") { _, _ -> show(activity, onChanged) }
+            .setNegativeButton(activity.getString(R.string.gpu_back_b52b)) { _, _ -> show(activity, onChanged) }
             .show()
     }
 
@@ -304,33 +301,33 @@ internal object KartPadGpuDriverSettings {
         }
         val current = selected(activity)
         val labels = drivers.map { driver ->
-            val suffix = if (driver.dir == current?.dir) " (Active)" else ""
+            val suffix = if (driver.dir == current?.dir) activity.getString(R.string.gpu_active_e92c) else ""
             listOfNotNull("${driver.name}$suffix", driver.details.ifBlank { null }).joinToString("\n")
         }.toTypedArray()
         AlertDialog.Builder(activity)
-            .setTitle("Remove Installed Driver")
+            .setTitle(activity.getString(R.string.gpu_remove_installed_driver_6959))
             .setItems(labels) { _, which ->
                 val driver = drivers[which]
                 val wasActive = driver.dir == current?.dir
                 AlertDialog.Builder(activity)
-                    .setTitle("Remove ${driver.name}?")
+                    .setTitle(activity.getString(R.string.gpu_remove_436e, driver.name))
                     .setMessage(if (wasActive) {
-                        "This driver is currently selected. Removing it switches back to Phone's Driver and clears the Vulkan driver cache."
+                        activity.getString(R.string.gpu_this_driver_is_currently_selected_f5bb)
                     } else {
-                        "Remove ${driver.name} from KartPad's installed drivers?"
+                        activity.getString(R.string.gpu_remove_from_kartpad_s_installed_0f14, driver.name)
                     })
-                    .setPositiveButton("Remove") { _, _ ->
+                    .setPositiveButton(activity.getString(R.string.gpu_remove_e963)) { _, _ ->
                         if (removeDriver(activity, driver.dir.name)) {
-                            Toast.makeText(activity, "Removed ${driver.name}.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(activity, activity.getString(R.string.gpu_removed_0d1c, driver.name), Toast.LENGTH_SHORT).show()
                             if (wasActive) onChanged() else show(activity, onChanged)
                         } else {
-                            Toast.makeText(activity, "Could not remove ${driver.name}.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(activity, activity.getString(R.string.gpu_could_not_remove_5dcd, driver.name), Toast.LENGTH_LONG).show()
                         }
                     }
-                    .setNegativeButton("Cancel") { _, _ -> showRemoveDriver(activity, onChanged) }
+                    .setNegativeButton(activity.getString(R.string.gpu_cancel_77df)) { _, _ -> showRemoveDriver(activity, onChanged) }
                     .show()
             }
-            .setNegativeButton("Back") { _, _ -> show(activity, onChanged) }
+            .setNegativeButton(activity.getString(R.string.gpu_back_b52b)) { _, _ -> show(activity, onChanged) }
             .show()
     }
 
@@ -339,9 +336,9 @@ internal object KartPadGpuDriverSettings {
         val curated = KartPadGpuDriverCatalog.curateSources(gpu, sources)
         val labels = curated.map { it.label }.toTypedArray()
         AlertDialog.Builder(activity)
-            .setTitle("Download a Driver")
+            .setTitle(activity.getString(R.string.gpu_download_a_driver_7724))
             .setItems(labels) { _, which -> listDownloads(activity, curated[which].source, gpu, onChanged) }
-            .setNegativeButton("Back") { _, _ -> showAddOrManageDriver(activity, installed(activity).isNotEmpty(), onChanged) }
+            .setNegativeButton(activity.getString(R.string.gpu_back_b52b)) { _, _ -> showAddOrManageDriver(activity, installed(activity).isNotEmpty(), onChanged) }
             .show()
     }
 
@@ -352,7 +349,7 @@ internal object KartPadGpuDriverSettings {
         onChanged: () -> Unit,
     ) {
         val waiting = AlertDialog.Builder(activity).setTitle(source.title)
-            .setMessage("Looking for drivers…").setCancelable(false).show()
+            .setMessage(activity.getString(R.string.gpu_looking_for_drivers_4cc6)).setCancelable(false).show()
         Thread {
             val result = runCatching { fetchDownloads(source, gpu) }
             activity.runOnUiThread {
@@ -360,9 +357,8 @@ internal object KartPadGpuDriverSettings {
                 if (activity.isFinishing) return@runOnUiThread
                 val downloads = result.getOrNull()
                 if (downloads.isNullOrEmpty()) {
-                    AlertDialog.Builder(activity).setTitle("No Drivers Found")
-                        .setMessage("KartPad couldn't list drivers from ${source.repository}. Check the connection, " +
-                            "or download a driver .zip in a browser and use Install from a .zip File.")
+                    AlertDialog.Builder(activity).setTitle(activity.getString(R.string.gpu_no_drivers_found_3955))
+                        .setMessage(activity.getString(R.string.gpu_kartpad_couldn_t_list_drivers_534b, source.repository))
                         .setPositiveButton("OK") { _, _ -> showSources(activity, onChanged) }.show()
                     return@runOnUiThread
                 }
@@ -371,7 +367,7 @@ internal object KartPadGpuDriverSettings {
                     .setItems(downloads.map { it.label }.toTypedArray()) { _, which ->
                         download(activity, downloads[which], onChanged)
                     }
-                    .setNegativeButton("Back") { _, _ -> showSources(activity, onChanged) }
+                    .setNegativeButton(activity.getString(R.string.gpu_back_b52b)) { _, _ -> showSources(activity, onChanged) }
                     .show()
             }
         }.start()
@@ -405,7 +401,7 @@ internal object KartPadGpuDriverSettings {
     }
 
     private fun download(activity: Activity, item: Download, onChanged: () -> Unit) {
-        val waiting = AlertDialog.Builder(activity).setTitle("Downloading Driver")
+        val waiting = AlertDialog.Builder(activity).setTitle(activity.getString(R.string.gpu_downloading_driver_18dc))
             .setMessage(item.label.substringBefore('\n')).setCancelable(false).show()
         Thread {
             val result = runCatching { httpGet(item.url).use { install(activity, it) } }
@@ -414,8 +410,8 @@ internal object KartPadGpuDriverSettings {
                 if (activity.isFinishing) return@runOnUiThread
                 val installedDriver = result.getOrNull()
                 if (installedDriver == null) {
-                    val error = result.exceptionOrNull()?.let { it.message ?: it.toString() } ?: "Unknown error."
-                    AlertDialog.Builder(activity).setTitle("Driver Not Installed").setMessage(error)
+                    val error = result.exceptionOrNull()?.let { it.message ?: it.toString() } ?: activity.getString(R.string.gpu_unknown_error_3716)
+                    AlertDialog.Builder(activity).setTitle(activity.getString(R.string.gpu_driver_not_installed_9ac4)).setMessage(error)
                         .setPositiveButton("OK", null).show()
                 } else {
                     promptActivateInstalledDriver(activity, installedDriver, onChanged)
@@ -426,17 +422,16 @@ internal object KartPadGpuDriverSettings {
 
     private fun promptActivateInstalledDriver(activity: Activity, driver: Driver, onChanged: () -> Unit) {
         AlertDialog.Builder(activity)
-            .setTitle("Driver Installed")
-            .setMessage("${driver.name} is ready. Switch to it now?\n\n" +
-                "KartPad clears Dawn's previous Vulkan cache automatically and reverts to the phone's driver if a new driver fails to start.")
-            .setPositiveButton("Use ${driver.name}") { _, _ ->
+            .setTitle(activity.getString(R.string.gpu_driver_installed_1e3a))
+            .setMessage(activity.getString(R.string.gpu_is_ready_switch_to_it_8e4b, driver.name))
+            .setPositiveButton(activity.getString(R.string.gpu_use_5cc4, driver.name)) { _, _ ->
                 if (!select(activity, driver)) {
-                    Toast.makeText(activity, "The driver choice could not be saved.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(activity, activity.getString(R.string.gpu_the_driver_choice_could_not_d0fe), Toast.LENGTH_LONG).show()
                 } else {
                     onChanged()
                 }
             }
-            .setNegativeButton("Choose Later") { _, _ -> show(activity, onChanged) }
+            .setNegativeButton(activity.getString(R.string.gpu_choose_later_9206)) { _, _ -> show(activity, onChanged) }
             .show()
     }
 
@@ -467,16 +462,16 @@ internal object KartPadGpuDriverSettings {
         if (uri == null) return
         Thread {
             val result = runCatching {
-                val input = activity.contentResolver.openInputStream(uri) ?: error("Could not open that file.")
+                val input = activity.contentResolver.openInputStream(uri) ?: error(activity.getString(R.string.gpu_could_not_open_that_file_1952))
                 input.use { install(activity, it) }
             }
             activity.runOnUiThread {
                 if (activity.isFinishing) return@runOnUiThread
                 val installedDriver = result.getOrNull()
                 if (installedDriver == null) {
-                    val error = result.exceptionOrNull()?.let { it.message ?: it.toString() } ?: "Unknown error."
+                    val error = result.exceptionOrNull()?.let { it.message ?: it.toString() } ?: activity.getString(R.string.gpu_unknown_error_3716)
                     AlertDialog.Builder(activity)
-                        .setTitle("Driver Not Installed")
+                        .setTitle(activity.getString(R.string.gpu_driver_not_installed_9ac4))
                         .setMessage(error)
                         .setPositiveButton("OK", null)
                         .show()
@@ -507,29 +502,29 @@ internal object KartPadGpuDriverSettings {
                             val read = zip.read(buffer)
                             if (read < 0) break
                             total += read
-                            if (total > MAX_PACKAGE_BYTES) error("That file is too large to be a driver package.")
+                            if (total > MAX_PACKAGE_BYTES) error(context.getString(R.string.gpu_that_file_is_too_large_6cbb))
                             output.write(buffer, 0, read)
                         }
                     }
                 }
             }
             val metaFile = File(staging, "meta.json")
-            if (!metaFile.isFile) error("That is not a driver package (there is no meta.json inside the zip).")
-            val meta = runCatching { JSONObject(metaFile.readText()) }.getOrElse { error("The package's meta.json could not be read.") }
+            if (!metaFile.isFile) error(context.getString(R.string.gpu_that_is_not_a_driver_bc6d))
+            val meta = runCatching { JSONObject(metaFile.readText()) }.getOrElse { error(context.getString(R.string.gpu_the_package_s_meta_json_e1ed)) }
             val library = meta.optString("libraryName")
             if (library.isBlank() || library.contains('/') || !File(staging, library).isFile) {
-                error("The driver package is incomplete: its driver file is missing.")
+                error(context.getString(R.string.gpu_the_driver_package_is_incomplete_e17b))
             }
             if (meta.optInt("minApi", 0) > Build.VERSION.SDK_INT) {
-                error("This driver needs a newer Android version than this phone has.")
+                error(context.getString(R.string.gpu_this_driver_needs_a_newer_e9a6))
             }
             val name = meta.optString("name").ifBlank { "driver" }
             val folder = name.replace(Regex("[^A-Za-z0-9._-]+"), "_").trim('_', '.').ifBlank { "driver" }
-            if (folder == "hooks") error("That package name is reserved; rename the package and try again.")
+            if (folder == "hooks") error(context.getString(R.string.gpu_that_package_name_is_reserved_dd07))
             val target = File(driversDir(context), folder)
             target.deleteRecursively()
-            if (!staging.renameTo(target)) error("Could not store the driver.")
-            return readDriver(target) ?: error("The driver package could not be verified after install.")
+            if (!staging.renameTo(target)) error(context.getString(R.string.gpu_could_not_store_the_driver_23dd))
+            return readDriver(target) ?: error(context.getString(R.string.gpu_the_driver_package_could_not_da92))
         } finally {
             staging.deleteRecursively()
         }
