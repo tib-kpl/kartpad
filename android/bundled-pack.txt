@@ -1,0 +1,9 @@
+# The ready-to-play game pack built into our APK: taken from the official KartPad
+# release, which builds it from the player-supplied game data pipeline. CI downloads
+# that release's APK, checks its SHA-256, and takes lib/arm64-v8a/libkartpad_game.so.
+# The app build refuses a pack whose interface fingerprint differs from its own, so
+# raise the tag only together with a runtime that matches the new release.
+repository=chrissotraidis/kartpad
+tag=v0.8.14
+apk=KartPad-v0.8.14-android.apk
+sha256=7a2de7ad630f7d82f09ebb3d4cd4d140642dd846e3298603a33fb129bb4d18d2
