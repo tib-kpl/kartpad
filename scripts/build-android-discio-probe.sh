@@ -100,8 +100,10 @@ if [[ ! -f "${binary}" ]]; then
   echo "ERROR: missing Android DiscIO probe: ${binary}" >&2
   exit 65
 fi
-if ! "${ndk_root}/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf" -h \
-    "${binary}" | rg -q 'Machine:[[:space:]]+AArch64'; then
+# Capture first: `rg -q` exits at the first match and a still-writing readelf would
+# fail the pipeline with SIGPIPE under pipefail.
+probe_header="$("${ndk_root}/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf" -h "${binary}")"
+if ! rg -q 'Machine:[[:space:]]+AArch64' <<<"${probe_header}"; then
   echo "ERROR: DiscIO probe is not AArch64" >&2
   exit 65
 fi
