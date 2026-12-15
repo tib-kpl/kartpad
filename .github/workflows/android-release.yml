@@ -1,0 +1,79 @@
+name: Android release
+# Every commit on main builds the publishable Android app (no game code: players add
+# their own pack) and publishes it as a normal GitHub release, signed with the
+# private release key held in repository secrets:
+#   KARTPAD_ANDROID_KEYSTORE_B64, KARTPAD_ANDROID_PASSWORD, KARTPAD_ANDROID_KEY_ALIAS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned Dolphin reference checkout
+        run: |
+          set -eu
+          mkdir -p ref/upstream
+          git clone --recurse-submodules https://github.com/dolphin-emu/dolphin.git ref/upstream/dolphin
+          git -C ref/upstream/dolphin checkout 4f8af23db516d8b6e9cd00e7b261a65b026514a8
+          git -C ref/upstream/dolphin submodule update --init --recursive
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+      - name: Cache pinned toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            .android-bootstrap
+            ~/.gradle/caches
+          key: android-toolchain-${{ hashFiles('scripts/android-toolchain-versions.sh', 'dependencies.lock.json', 'android/build.gradle.kts') }}
+      - name: Bootstrap pinned Android host
+        run: scripts/bootstrap-android-host.sh
+      - name: Build the release bundle
+        env:
+          KARTPAD_ANDROID_PACKAGE_FORMAT: aab
+        run: scripts/build-android-app.sh build/android-app
+      - name: Sign and audit the APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
+          KARTPAD_ANDROID_KEY_ALIAS: ${{ secrets.KARTPAD_ANDROID_KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
+        run: |
+          set -eu
+          secrets_dir="$RUNNER_TEMP/signing"
+          mkdir -p "$secrets_dir"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$secrets_dir/release.jks"
+          printf '%s' "$KEYSTORE_PASSWORD" > "$secrets_dir/password.txt"
+          export KARTPAD_ANDROID_KEYSTORE="$secrets_dir/release.jks"
+          export KARTPAD_ANDROID_PASSWORD_FILE="$secrets_dir/password.txt"
+          version="$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
+          bundle="$(find build/android-app -name app-release.aab | head -n 1)"
+          mkdir -p dist
+          scripts/derive-android-release-apk.sh "$bundle" "dist/KartPad-v${version}-android.apk"
+          rm -rf "$secrets_dir"
+          (cd dist && shasum -a 256 *.apk > SHA256SUMS)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version="$(python3 -c 'import json; print(json.load(open("version.json"))["version"])')"
+          tag="v${version}-${GITHUB_SHA::7}"
+          gh release create "$tag" dist/*.apk dist/SHA256SUMS \
+            --target "$GITHUB_SHA" \
+            --title "KartPad ${version} (${GITHUB_SHA::7})" \
+            --latest \
+            --notes "Automatic build of ${GITHUB_SHA}. Android app without game pack: add your own pack built from your disc."
