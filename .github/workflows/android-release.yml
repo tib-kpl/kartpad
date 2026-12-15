@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish a release (off: keep the APK as a build artifact only)
+        description: "Publish a release (off = keep the APK as a build artifact only)"
         type: boolean
         default: true
 permissions:
