@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_back_b52b">Retour</string>
+    <string name="gd_cancel_77df">Annuler</string>
+    <string name="gd_checking_the_selected_folder_06f6">Vérification du dossier sélectionné…</string>
+    <string name="gd_choose_a_disc_image_needs_e7c8">Choisissez une image disque ; nécessite la clé commune de votre propre Wii</string>
+    <string name="gd_choose_a_zip_of_the_6c99">Choisissez un zip du dossier de données du jeu</string>
+    <string name="gd_choose_common_key_bin_e0fc">Choisir common-key.bin…</string>
+    <string name="gd_disc_image_import_is_unavailable_6f3a">L\'import d\'image disque n\'est pas disponible dans cette version.</string>
+    <string name="gd_disc_image_support_could_not_da01">La prise en charge des images disque n\'a pas pu démarrer dans cette version.</string>
+    <string name="gd_disc_images_iso_wbfs_rvz_8747">Les images disque (ISO, WBFS, RVZ) nécessitent la clé commune de votre propre Wii.</string>
+    <string name="gd_disc_images_need_your_wii_7b39">Les images disque nécessitent la clé de votre Wii</string>
+    <string name="gd_done_e9b4">Terminé</string>
+    <string name="gd_game_data_import_failed_1a42">Échec de l\'import des données du jeu</string>
+    <string name="gd_game_data_imported_f566">Données du jeu importées</string>
+    <string name="gd_game_data_is_installed_and_2745">Les données du jeu sont installées et vérifiées (%1$s éléments).</string>
+    <string name="gd_game_data_is_installed_and_7728">Les données du jeu sont installées et vérifiées.</string>
+    <string name="gd_game_data_removal_failed_f5f9">Échec de la suppression des données du jeu</string>
+    <string name="gd_game_data_removal_scheduled_b834">Suppression des données du jeu programmée</string>
+    <string name="gd_game_data_saves_4f9b">Données du jeu et sauvegardes</string>
+    <string name="gd_import_from_extracted_game_data_ed9a">Importer depuis le dossier de données extrait…</string>
+    <string name="gd_import_game_data_zip_7d5c">Importer un zip de données du jeu…</string>
+    <string name="gd_import_or_reimport_wii_disc_f3b2">Importer ou réimporter une image disque Wii…</string>
+    <string name="gd_import_your_own_mario_kart_ae6f">Importez une seule fois votre propre Mario Kart Wii (PAL, RMCP01). Le plus simple : le dossier créé par « Extraire tout le disque » de Dolphin (DATA, ou le dossier qui le contient), ou un zip de ce dossier. Vos sauvegardes sont conservées.</string>
+    <string name="gd_keep_managing_4de2">Continuer la gestion</string>
+    <string name="gd_no_game_data_yet_import_287e">Aucune donnée de jeu pour l\'instant. Importez le dossier créé par Dolphin, ou un zip de ce dossier.</string>
+    <string name="gd_not_enough_free_storage_to_c386">Pas assez d\'espace de stockage pour terminer l\'import des données du jeu. Libérez de l\'espace et réessayez. Les données du jeu et les sauvegardes existantes sont inchangées.</string>
+    <string name="gd_opening_the_selected_wii_disc_2fd7">Ouverture de l\'image disque Wii sélectionnée…</string>
+    <string name="gd_opening_the_zip_eb9b">Ouverture du zip…</string>
+    <string name="gd_recommended_choose_the_game_data_cbfa">Recommandé : choisissez le dossier de données du jeu extrait par Dolphin</string>
+    <string name="gd_removal_is_scheduled_for_the_54a4">La suppression est programmée pour le prochain redémarrage du jeu.</string>
+    <string name="gd_remove_e963">Supprimer</string>
+    <string name="gd_remove_stored_game_data_63c3">Supprimer les données du jeu stockées…</string>
+    <string name="gd_remove_stored_game_data_e7e0">Supprimer les données du jeu stockées ?</string>
+    <string name="gd_remove_stored_game_data_without_b1d3">Supprimer les données du jeu stockées sans supprimer les sauvegardes</string>
+    <string name="gd_restart_kartpad_to_remove_the_1999">Redémarrez KartPad pour supprimer la copie privée des données du jeu en toute sécurité.</string>
+    <string name="gd_restart_kartpad_to_use_the_6272">Redémarrez KartPad pour utiliser la nouvelle copie. Les sauvegardes, les Mii, les réglages des commandes et Retro Rewind sont inchangés.</string>
+    <string name="gd_the_private_extracted_game_files_aafd">Les fichiers du jeu extraits et privés seront supprimés avant le prochain démarrage du jeu. Les sauvegardes, les Mii, Retro Rewind et les réglages des commandes ne sont pas affectés.</string>
+    <string name="gd_the_removal_could_not_be_a9f7">La suppression n\'a pas pu être programmée.</string>
+    <string name="gd_the_selected_folder_could_not_f5ac">Le dossier sélectionné n\'a pas pu être importé.</string>
+    <string name="gd_the_selected_game_data_could_d270">Les données du jeu sélectionnées n\'ont pas pu être importées.</string>
+    <string name="gd_to_read_a_disc_image_3b11">Pour lire une image disque, KartPad a besoin de la clé commune de 16 octets de votre propre Wii, enregistrée sous common-key.bin (par exemple depuis une sauvegarde NAND BootMii). La plupart des gens ne l\'ont pas, et KartPad ne peut pas la fournir.\n\nPlus simple : dans Dolphin sur un ordinateur, faites un clic droit sur Mario Kart Wii, choisissez Propriétés, puis Système de fichiers, faites un clic droit sur le disque et choisissez Extraire tout le disque. Copiez ce dossier (ou son zip) sur ce téléphone et importez-le ici. Aucune clé nécessaire.</string>
+    <string name="gd_undo_39fc">Annuler la suppression</string>
+    <string name="gd_use_extracted_folder_2ca0">Utiliser le dossier extrait…</string>
+</resources>

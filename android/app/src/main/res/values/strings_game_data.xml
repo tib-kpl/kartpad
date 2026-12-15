@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_back_b52b">Back</string>
+    <string name="gd_cancel_77df">Cancel</string>
+    <string name="gd_checking_the_selected_folder_06f6">Checking the selected folder…</string>
+    <string name="gd_choose_a_disc_image_needs_e7c8">Choose a disc image; needs your own Wii common key</string>
+    <string name="gd_choose_a_zip_of_the_6c99">Choose a zip of the game data folder</string>
+    <string name="gd_choose_common_key_bin_e0fc">Choose common-key.bin…</string>
+    <string name="gd_disc_image_import_is_unavailable_6f3a">Disc-image import is unavailable in this build.</string>
+    <string name="gd_disc_image_support_could_not_da01">Disc-image support could not start in this build.</string>
+    <string name="gd_disc_images_iso_wbfs_rvz_8747">Disc images (ISO, WBFS, RVZ) need your own Wii\'s common key.</string>
+    <string name="gd_disc_images_need_your_wii_7b39">Disc Images Need Your Wii\'s Key</string>
+    <string name="gd_done_e9b4">Done</string>
+    <string name="gd_game_data_import_failed_1a42">Game Data Import Failed</string>
+    <string name="gd_game_data_imported_f566">Game Data Imported</string>
+    <string name="gd_game_data_is_installed_and_2745">Game data is installed and checked (%1$s items).</string>
+    <string name="gd_game_data_is_installed_and_7728">Game data is installed and checked.</string>
+    <string name="gd_game_data_removal_failed_f5f9">Game Data Removal Failed</string>
+    <string name="gd_game_data_removal_scheduled_b834">Game Data Removal Scheduled</string>
+    <string name="gd_game_data_saves_4f9b">Game Data &amp; Saves</string>
+    <string name="gd_import_from_extracted_game_data_ed9a">Import from Extracted Game Data Folder…</string>
+    <string name="gd_import_game_data_zip_7d5c">Import Game Data Zip…</string>
+    <string name="gd_import_or_reimport_wii_disc_f3b2">Import or Reimport Wii Disc Image…</string>
+    <string name="gd_import_your_own_mario_kart_ae6f">Import your own Mario Kart Wii (PAL, RMCP01) once. Easiest: the folder Dolphin\'s Extract Entire Disc makes (DATA, or the folder that holds it), or a zip of that folder. Your saves are kept.</string>
+    <string name="gd_keep_managing_4de2">Keep Managing</string>
+    <string name="gd_no_game_data_yet_import_287e">No game data yet. Import the folder Dolphin made, or a zip of it.</string>
+    <string name="gd_not_enough_free_storage_to_c386">Not enough free storage to finish importing game data. Free some space and try again. Existing game data and saves are unchanged.</string>
+    <string name="gd_opening_the_selected_wii_disc_2fd7">Opening the selected Wii disc image…</string>
+    <string name="gd_opening_the_zip_eb9b">Opening the zip…</string>
+    <string name="gd_recommended_choose_the_game_data_cbfa">Recommended: choose the game data folder Dolphin extracted</string>
+    <string name="gd_removal_is_scheduled_for_the_54a4">Removal is scheduled for the next game restart.</string>
+    <string name="gd_remove_e963">Remove</string>
+    <string name="gd_remove_stored_game_data_63c3">Remove Stored Game Data…</string>
+    <string name="gd_remove_stored_game_data_e7e0">Remove Stored Game Data?</string>
+    <string name="gd_remove_stored_game_data_without_b1d3">Remove stored game data without removing saves</string>
+    <string name="gd_restart_kartpad_to_remove_the_1999">Restart KartPad to remove the private game-data copy safely.</string>
+    <string name="gd_restart_kartpad_to_use_the_6272">Restart KartPad to use the new copy. Saves, Miis, control settings, and Retro Rewind are unchanged.</string>
+    <string name="gd_the_private_extracted_game_files_aafd">The private extracted game files will be removed before the next game starts. Saves, Miis, Retro Rewind, and control settings are not affected.</string>
+    <string name="gd_the_removal_could_not_be_a9f7">The removal could not be scheduled.</string>
+    <string name="gd_the_selected_folder_could_not_f5ac">The selected folder could not be imported.</string>
+    <string name="gd_the_selected_game_data_could_d270">The selected game data could not be imported.</string>
+    <string name="gd_to_read_a_disc_image_3b11">To read a disc image, KartPad needs the 16-byte common key from your own Wii, saved as common-key.bin (for example from a BootMii NAND backup). Most people don\'t have it, and KartPad can\'t provide it.\n\nEasier: in Dolphin on a computer, right-click Mario Kart Wii, choose Properties, then Filesystem, right-click the disc and choose Extract Entire Disc. Copy that folder (or a zip of it) to this phone and import it here. No key needed.</string>
+    <string name="gd_undo_39fc">Undo</string>
+    <string name="gd_use_extracted_folder_2ca0">Use Extracted Folder…</string>
+</resources>

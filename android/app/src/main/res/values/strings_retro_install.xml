@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_back_to_game_selection_3a90">Back to Game Selection</string>
+    <string name="rr_cancel_installation_6bba">Cancel installation</string>
+    <string name="rr_checking_free_space_e439">Checking free space…</string>
+    <string name="rr_checking_installation_8693">Checking installation…</string>
+    <string name="rr_checking_retro_rewind_version_645b">Checking Retro Rewind version…</string>
+    <string name="rr_connect_to_the_internet_to_6d7d">Connect to the internet to continue. You can leave this screen.</string>
+    <string name="rr_download_official_pack_142d">Download official pack</string>
+    <string name="rr_downloading_retro_rewind_50c3">Downloading Retro Rewind…</string>
+    <string name="rr_installation_cancelled_the_partial_download_231d">Installation cancelled. The partial download was kept for resume.</string>
+    <string name="rr_installation_failed_149f">Installation failed (%1$s).</string>
+    <string name="rr_installed_version_passed_kartpad_s_7ff9">Installed version %1$s passed KartPad\'s pinned checks.</string>
+    <string name="rr_installing_retro_rewind_ad57">Installing Retro Rewind…</string>
+    <string name="rr_kartpad_could_not_safely_recover_6fd4">KartPad could not safely recover the previous installation.</string>
+    <string name="rr_kartpad_could_not_verify_the_31ce">KartPad could not verify the current official Retro Rewind version. Try again before installing.</string>
+    <string name="rr_not_enough_safe_app_storage_77ec">Not enough safe app storage is available for this installation.</string>
+    <string name="rr_notification_permission_is_required_so_4b1a">Notification permission is required so this long installation remains visible and controllable.</string>
+    <string name="rr_optional_community_content_for_extra_ec65">Optional community content for extra tracks, characters, and Retro WFC. KartPad downloads the pinned official pack and verifies it before use.</string>
+    <string name="rr_retro_rewind_5387">Retro Rewind %1$s</string>
+    <string name="rr_retro_rewind_is_not_installed_02d1">Retro Rewind is not installed</string>
+    <string name="rr_retro_rewind_is_ready_35be">Retro Rewind is ready</string>
+    <string name="rr_retro_rewind_needs_attention_e62d">Retro Rewind needs attention</string>
+    <string name="rr_retry_installation_3166">Retry installation</string>
+    <string name="rr_the_download_could_not_reach_1de8">The download could not reach the official server.</string>
+    <string name="rr_the_download_is_about_gib_e45a">The download is about 1.84 GiB. Installation requires about 4.2 GiB free on shared app storage.</string>
+    <string name="rr_the_official_download_failed_its_9cb6">The official download failed its pinned integrity or protocol checks.</string>
+    <string name="rr_the_pack_could_not_be_632c">The pack could not be safely verified and installed.</string>
+    <string name="rr_verifying_the_installed_version_and_b912">Verifying the installed version and required files.</string>
+    <string name="rr_waiting_to_download_ea42">Waiting to download…</string>
+    <string name="rr_you_can_leave_this_screen_f731">You can leave this screen; installation continues in the background.</string>
+</resources>

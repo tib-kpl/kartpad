@@ -47,6 +47,10 @@ class KartPadProblemReportActivity : Activity() {
     private var exportSession: String? = null
     private var logCheckGeneration = 0
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         reportId = savedInstanceState?.getString("report_id")
@@ -80,16 +84,16 @@ class KartPadProblemReportActivity : Activity() {
             setOnClickListener { action() }
             column.addView(this)
         }
-        label("Report a Problem").textSize = 24f
-        label("KartPad builds on WiiCompiled. Choose where to send your draft below.")
+        label(getString(R.string.pr_report_a_problem_acbd)).textSize = 24f
+        label(getString(R.string.pr_kartpad_builds_on_wiicompiled_choose_571c))
         label("").apply {
             text = android.text.Html.fromHtml("<a href='https://github.com/chrissotraidis/kartpad/blob/main/docs/REPORTING.md'>Reporting guide</a> · <a href='https://github.com/patchzyy/Wiicompiled'>About WiiCompiled</a>", android.text.Html.FROM_HTML_MODE_LEGACY)
             movementMethod = android.text.method.LinkMovementMethod.getInstance()
         }
-        label("Send to")
+        label(getString(R.string.pr_send_to_b98c))
         destination = RadioGroup(this).apply {
             orientation = RadioGroup.VERTICAL
-            arrayOf("KartPad — this app, device-specific issues, or unsure", "WiiCompiled — the underlying game runtime").forEachIndexed { index, title ->
+            arrayOf(getString(R.string.pr_kartpad_this_app_device_specific_b349), getString(R.string.pr_wiicompiled_the_underlying_game_runtime_43f3)).forEachIndexed { index, title ->
                 addView(RadioButton(this@KartPadProblemReportActivity).apply {
                     id = 201 + index
                     text = title
@@ -98,7 +102,7 @@ class KartPadProblemReportActivity : Activity() {
             column.addView(this)
             check(201 + (savedInstanceState?.getInt("destination", 0) ?: 0))
         }
-        button("Search reports in both projects") {
+        button(getString(R.string.pr_search_reports_in_both_projects_dd55)) {
             val query = "is:issue repo:chrissotraidis/kartpad repo:patchzyy/Wiicompiled " + problem.text.toString().trim().take(160)
             openBrowser(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/search").buildUpon()
                 .appendQueryParameter("q", query).appendQueryParameter("type", "issues").build()))
@@ -108,47 +112,47 @@ class KartPadProblemReportActivity : Activity() {
             column.addView(this)
             setSelection(savedInstanceState?.getInt("upstream_kind", 0) ?: 0)
         }
-        val upstreamNote = label("This is a modified KartPad build. Only confirm upstream checks you have verified; if its form does not fit, report to KartPad.")
+        val upstreamNote = label(getString(R.string.pr_this_is_a_modified_kartpad_6728))
         fun updateDestination() {
             upstreamKind.visibility = if (destination.checkedRadioButtonId == 202) View.VISIBLE else View.GONE
             upstreamNote.visibility = upstreamKind.visibility
         }
         destination.setOnCheckedChangeListener { _, _ -> updateDestination() }
         updateDestination()
-        problem = field("What went wrong?", "problem", 2000, 2)
-        area = field("Area and what you were doing", "area", 1000)
-        frequency = field("Every time, sometimes, once, or not sure?", "frequency", 160)
-        label("GitHub opens a public draft in your browser. Attach reviewed logs or screenshots there; nothing is uploaded by KartPad.")
+        problem = field(getString(R.string.pr_what_went_wrong_71c8), "problem", 2000, 2)
+        area = field(getString(R.string.pr_area_and_what_you_were_d47c), "area", 1000)
+        frequency = field(getString(R.string.pr_every_time_sometimes_once_or_b599), "frequency", 160)
+        label(getString(R.string.pr_github_opens_a_public_draft_de99))
         status = label(savedInstanceState?.getString("status").orEmpty()).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
-        button("Open GitHub Draft") { handoff(github = true) }
-        label("Optional: prepare logs or share a report file")
-        button("Save Diagnostic Log…") {
+        button(getString(R.string.pr_open_github_draft_eae2)) { handoff(github = true) }
+        label(getString(R.string.pr_optional_prepare_logs_or_share_5c06))
+        button(getString(R.string.pr_save_diagnostic_log_6480)) {
             val sessions = runCatching { KartPadDiagnosticExport.sessions(this) }.getOrDefault(emptyList())
             if (sessions.isEmpty()) {
                 exportSession = null
                 chooseLogDestination()
             }
-            else AlertDialog.Builder(this).setTitle("Which game session had the problem?")
-                .setItems(sessions.map { "${it.profileLabel}\nLast written: ${java.util.Date(it.modified)}" }.toTypedArray()) { _, index ->
+            else AlertDialog.Builder(this).setTitle(getString(R.string.pr_which_game_session_had_the_5a0a))
+                .setItems(sessions.map { getString(R.string.pr_last_written_8059, it.profileLabel, java.util.Date(it.modified)) }.toTypedArray()) { _, index ->
                     exportSession = sessions[index].id
                     chooseLogDestination()
-                }.setNegativeButton("Back", null).show()
+                }.setNegativeButton(getString(R.string.pr_back_b52b), null).show()
         }
         choices = RadioGroup(this).apply {
             orientation = RadioGroup.VERTICAL
             addView(RadioButton(this@KartPadProblemReportActivity).apply {
                 id = WITH_LOGS
-                text = "I will include reviewed logs"
+                text = getString(R.string.pr_i_will_include_reviewed_logs_28be)
             })
             addView(RadioButton(this@KartPadProblemReportActivity).apply {
                 id = WITHOUT_LOGS
-                text = "I cannot include logs"
+                text = getString(R.string.pr_i_cannot_include_logs_c1d8)
             })
             column.addView(this)
         }
-        val chooseFile = button("Choose Reviewed Log Text…") {
+        val chooseFile = button(getString(R.string.pr_choose_reviewed_log_text_8b28)) {
             launchDocument(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 type = "*/*"
                 putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("text/*", "application/json", "application/octet-stream"))
@@ -156,19 +160,19 @@ class KartPadProblemReportActivity : Activity() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }, CHOOSE_LOG)
         }
-        selectedFile = label(if (attachment == null) "No log file selected." else "Selected: $attachmentName")
-        button("Review Selected Log") {
+        selectedFile = label(if (attachment == null) getString(R.string.pr_no_log_file_selected_44a4) else getString(R.string.pr_selected_f024, attachmentName))
+        button(getString(R.string.pr_review_selected_log_7c93)) {
             attachment?.let { uri ->
                 openHandoff(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/plain")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
-            } ?: showLogError("Save a diagnostic log or choose a log first.")
+            } ?: showLogError(getString(R.string.pr_save_a_diagnostic_log_or_92d1))
         }
         reviewed = CheckBox(this).apply {
-            text = "I reviewed this log file and want to share it. It contains no private game data, saves or credentials."
+            text = getString(R.string.pr_i_reviewed_this_log_file_a775)
             isChecked = savedInstanceState?.getBoolean("reviewed") == true
             column.addView(this)
         }
-        reason = field("Why logs are unavailable (for example, the app crashes before creating them)", "reason", 300, 2)
+        reason = field(getString(R.string.pr_why_logs_are_unavailable_for_a850), "reason", 300, 2)
         fun refreshChoice() {
             val withLogs = choices.checkedRadioButtonId == WITH_LOGS
             chooseFile.visibility = if (withLogs) View.VISIBLE else View.GONE
@@ -179,8 +183,8 @@ class KartPadProblemReportActivity : Activity() {
         choices.setOnCheckedChangeListener { _, _ -> logCheckGeneration++; refreshChoice() }
         choices.check(savedInstanceState?.getInt("choice", -1) ?: -1)
         refreshChoice()
-        button("Share Report…") { handoff(github = false) }
-        button("Back to Game") { finish() }
+        button(getString(R.string.pr_share_report_1424)) { handoff(github = false) }
+        button(getString(R.string.pr_back_to_game_8049)) { finish() }
         setContentView(ScrollView(this).apply {
             addView(column)
             setOnApplyWindowInsetsListener { view, insets ->
@@ -196,12 +200,12 @@ class KartPadProblemReportActivity : Activity() {
                 insets
             }
         })
-        if (status.text.toString().startsWith("Checking the log file")) {
-            status.text = "The file check was interrupted. Choose or share the log again; your draft was restored."
+        if (status.text.toString().startsWith(getString(R.string.pr_checking_the_log_file_f882))) {
+            status.text = getString(R.string.pr_the_file_check_was_interrupted_96bd)
         }
         export = lastNonConfigurationInstance as? LocalExport
-        if (export == null && status.text.toString() == "Saving diagnostic log…") {
-            status.text = "The app stopped during export. Check the destination for an incomplete log file, or export again. Your draft was restored."
+        if (export == null && status.text.toString() == getString(R.string.pr_saving_diagnostic_log_23f8)) {
+            status.text = getString(R.string.pr_the_app_stopped_during_export_c4e1)
         }
         export?.let { job ->
             updateExport(job)
@@ -218,7 +222,7 @@ class KartPadProblemReportActivity : Activity() {
         val evidence = evidence()
         if (github) {
             logCheckGeneration++
-            status.text = "Opening your GitHub draft in a browser…"
+            status.text = getString(R.string.pr_opening_your_github_draft_in_4b72)
             openBrowser(githubIntent(evidence))
             return
         }
@@ -228,7 +232,7 @@ class KartPadProblemReportActivity : Activity() {
             checkLogAsync(sharingUri) { metadata ->
                 if (metadata == null) {
                     reviewed.isChecked = false
-                    showLogError("The selected log is no longer readable. Choose it again; your draft is still here.")
+                    showLogError(getString(R.string.pr_the_selected_log_is_no_bc31))
                 } else if (attachment == sharingUri && reviewed.isChecked) shareReport(evidence, sharingUri)
             }
         } else shareReport(evidence)
@@ -245,8 +249,8 @@ class KartPadProblemReportActivity : Activity() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
         }
-        status.text = "Opening the share sheet…"
-        openHandoff(Intent.createChooser(send, "Share KartPad report"))
+        status.text = getString(R.string.pr_opening_the_share_sheet_b827)
+        openHandoff(Intent.createChooser(send, getString(R.string.pr_share_kartpad_report_3907)))
     }
 
     private fun showLogError(message: String) {
@@ -256,8 +260,8 @@ class KartPadProblemReportActivity : Activity() {
 
     private fun checkLogAsync(uri: Uri, complete: (Pair<String, Long>?) -> Unit) {
         val generation = ++logCheckGeneration
-        status.text = "Checking the log file… Your draft stays available."
-        android.widget.Toast.makeText(this, "Checking the log file…", android.widget.Toast.LENGTH_SHORT).show()
+        status.text = getString(R.string.pr_checking_the_log_file_your_3706)
+        android.widget.Toast.makeText(this, getString(R.string.pr_checking_the_log_file_ee87), android.widget.Toast.LENGTH_SHORT).show()
         Thread {
             val metadata = runCatching {
                 logMetadata(uri)?.takeIf {
@@ -294,14 +298,14 @@ class KartPadProblemReportActivity : Activity() {
         val browsers = packageManager.queryIntentActivities(web, PackageManager.MATCH_DEFAULT_ONLY)
             .map { it.activityInfo.packageName }.distinct()
         if (browsers.isEmpty()) {
-            status.text = "No browser is available. Install or enable a web browser, then try again. Your draft is still here."
+            status.text = getString(R.string.pr_no_browser_is_available_install_b595)
             return
         }
         val options = browsers.map { Intent(action).setPackage(it).addCategory(Intent.CATEGORY_BROWSABLE) }
         val preferred = packageManager.resolveActivity(web, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
         val direct = options.firstOrNull { it.`package` == preferred }
         openHandoff(direct ?: if (options.size == 1) options.first() else
-            Intent.createChooser(options.first(), "Open report in browser").putExtra(Intent.EXTRA_INITIAL_INTENTS, options.drop(1).toTypedArray()))
+            Intent.createChooser(options.first(), getString(R.string.pr_open_report_in_browser_88df)).putExtra(Intent.EXTRA_INITIAL_INTENTS, options.drop(1).toTypedArray()))
     }
 
     private fun githubIntent(evidence: KartPadReportEvidence): Intent {
@@ -329,14 +333,14 @@ class KartPadProblemReportActivity : Activity() {
 
     private fun openHandoff(action: Intent) {
         runCatching { startActivity(action) }.onFailure {
-            status.text = "No app could open this action. Your draft is still here; try the other sharing option."
+            status.text = getString(R.string.pr_no_app_could_open_this_841a)
         }
     }
 
     private fun launchDocument(action: Intent, request: Int) {
         logCheckGeneration++
         runCatching { startActivityForResult(action, request) }.onFailure {
-            status.text = "The document picker could not open. Your draft is still here."
+            status.text = getString(R.string.pr_the_document_picker_could_not_31d0)
         }
     }
 
@@ -376,17 +380,17 @@ class KartPadProblemReportActivity : Activity() {
             reviewed.isChecked = false
             checkLogAsync(uri) { metadata ->
                 if (metadata == null) {
-                    showLogError("Choose a readable .log, .txt or .json file up to 4 MiB with a known size. Do not attach the private ZIP.")
+                    showLogError(getString(R.string.pr_choose_a_readable_log_txt_9da7))
                 } else {
                     attachment = uri
                     attachmentName = metadata.first
-                    selectedFile.text = "Selected: $attachmentName. Review it before checking the confirmation below."
-                    status.text = "Log selected. Review it before sharing."
+                    selectedFile.text = getString(R.string.pr_selected_review_it_before_checking_8b66, attachmentName)
+                    status.text = getString(R.string.pr_log_selected_review_it_before_0a9e)
                 }
             }
         } else if (requestCode == EXPORT_LOGS) {
             if (export?.running == true) {
-                status.text = "An export is already running. Wait for it to finish."
+                status.text = getString(R.string.pr_an_export_is_already_running_9c9d)
                 return
             }
             val session = exportSession
@@ -405,9 +409,9 @@ class KartPadProblemReportActivity : Activity() {
         status.text = job.status
         if (job.succeeded && attachment != job.destination) {
             attachment = job.destination
-            attachmentName = displayName(job.destination) ?: "the saved log"
-            selectedFile.text = "Selected: $attachmentName"
-            status.text = "Saved as $attachmentName and selected. Review it before sharing; attach the saved file on GitHub. Nothing was uploaded."
+            attachmentName = displayName(job.destination) ?: getString(R.string.pr_the_saved_log_561a)
+            selectedFile.text = getString(R.string.pr_selected_f024, attachmentName)
+            status.text = getString(R.string.pr_saved_as_and_selected_review_7836, attachmentName)
             reviewed.isChecked = false
             choices.check(WITH_LOGS)
         }

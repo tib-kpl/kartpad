@@ -35,6 +35,10 @@ internal class RetroRewindInstallActivity : Activity() {
         renderWork(selectCurrent(work.orEmpty()))
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(buildContent())
@@ -72,7 +76,7 @@ internal class RetroRewindInstallActivity : Activity() {
         } else {
             logState("notification-permission-required")
             renderRetry(
-                "Notification permission is required so this long installation remains visible and controllable.",
+                getString(R.string.rr_notification_permission_is_required_so_4b1a),
             )
         }
     }
@@ -117,19 +121,18 @@ internal class RetroRewindInstallActivity : Activity() {
         }
         column.addView(label("KartPad", 34f, Color.WHITE), matchWrap(bottom = dp(4)))
         column.addView(
-            label("Retro Rewind ${RetroRewindRelease.VERSION}", 22f, Color.rgb(255, 117, 76)),
+            label(getString(R.string.rr_retro_rewind_5387, RetroRewindRelease.VERSION), 22f, Color.rgb(255, 117, 76)),
             matchWrap(bottom = dp(18)),
         )
         column.addView(
             label(
-                "Optional community content for extra tracks, characters, and Retro WFC. " +
-                    "KartPad downloads the pinned official pack and verifies it before use.",
+                getString(R.string.rr_optional_community_content_for_extra_ec65),
                 16f,
                 Color.rgb(220, 211, 218),
             ),
             matchWrap(bottom = dp(22)),
         )
-        status = label("Checking installation…", 20f, Color.WHITE)
+        status = label(getString(R.string.rr_checking_installation_8693), 20f, Color.WHITE)
         status.id = R.id.retro_rewind_install_status
         status.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         column.addView(status, matchWrap(bottom = dp(8)))
@@ -144,13 +147,13 @@ internal class RetroRewindInstallActivity : Activity() {
         column.addView(progress, matchFixed(dp(360), dp(8), dp(18)))
         primary = Button(this).apply {
             id = R.id.retro_rewind_install_primary
-            text = "Download official pack"
+            text = getString(R.string.rr_download_official_pack_142d)
             contentDescription = text
         }
         column.addView(primary, matchFixed(dp(360), dp(56), dp(10)))
         cancel = Button(this).apply {
             id = R.id.retro_rewind_install_cancel
-            text = "Cancel installation"
+            text = getString(R.string.rr_cancel_installation_6bba)
             contentDescription = text
             visibility = View.GONE
         }
@@ -200,7 +203,7 @@ internal class RetroRewindInstallActivity : Activity() {
             }
             WorkInfo.State.CANCELLED -> {
                 logState("cancelled")
-                renderRetry("Installation cancelled. The partial download was kept for resume.")
+                renderRetry(getString(R.string.rr_installation_cancelled_the_partial_download_231d))
             }
             WorkInfo.State.FAILED -> {
                 logState("failed")
@@ -227,8 +230,8 @@ internal class RetroRewindInstallActivity : Activity() {
     }
 
     private fun renderChecking() {
-        status.text = "Checking installation…"
-        detail.text = "Verifying the installed version and required files."
+        status.text = getString(R.string.rr_checking_installation_8693)
+        detail.text = getString(R.string.rr_verifying_the_installed_version_and_b912)
         progress.isIndeterminate = true
         progress.visibility = View.VISIBLE
         primary.visibility = View.GONE
@@ -237,8 +240,8 @@ internal class RetroRewindInstallActivity : Activity() {
 
     private fun renderWaiting() {
         logState("waiting")
-        status.text = "Waiting to download…"
-        detail.text = "Connect to the internet to continue. You can leave this screen."
+        status.text = getString(R.string.rr_waiting_to_download_ea42)
+        detail.text = getString(R.string.rr_connect_to_the_internet_to_6d7d)
         progress.isIndeterminate = true
         progress.visibility = View.VISIBLE
     }
@@ -246,10 +249,10 @@ internal class RetroRewindInstallActivity : Activity() {
     private fun renderProgress(phase: String, completed: Long, total: Long) {
         logState("running-$phase")
         status.text = when (phase) {
-            "version" -> "Checking Retro Rewind version…"
-            "space" -> "Checking free space…"
-            "extract" -> "Installing Retro Rewind…"
-            else -> "Downloading Retro Rewind…"
+            "version" -> getString(R.string.rr_checking_retro_rewind_version_645b)
+            "space" -> getString(R.string.rr_checking_free_space_e439)
+            "extract" -> getString(R.string.rr_installing_retro_rewind_ad57)
+            else -> getString(R.string.rr_downloading_retro_rewind_50c3)
         }
         if (total > 0 && completed in 0..total) {
             val percent = (completed * 100 / total).toInt()
@@ -258,17 +261,17 @@ internal class RetroRewindInstallActivity : Activity() {
             detail.text = "$percent% • ${formatBytes(completed)} of ${formatBytes(total)}"
         } else {
             progress.isIndeterminate = true
-            detail.text = "You can leave this screen; installation continues in the background."
+            detail.text = getString(R.string.rr_you_can_leave_this_screen_f731)
         }
         progress.visibility = View.VISIBLE
     }
 
     private fun renderInstalled() {
         logState("installed")
-        status.text = "Retro Rewind is ready"
-        detail.text = "Installed version ${RetroRewindRelease.VERSION} passed KartPad's pinned checks."
+        status.text = getString(R.string.rr_retro_rewind_is_ready_35be)
+        detail.text = getString(R.string.rr_installed_version_passed_kartpad_s_7ff9, RetroRewindRelease.VERSION)
         progress.visibility = View.GONE
-        primary.text = "Back to Game Selection"
+        primary.text = getString(R.string.rr_back_to_game_selection_3a90)
         primary.contentDescription = primary.text
         primary.setOnClickListener { openGameSelection() }
         primary.visibility = View.VISIBLE
@@ -299,10 +302,10 @@ internal class RetroRewindInstallActivity : Activity() {
 
     private fun renderNotInstalled() {
         logState("not-installed")
-        status.text = "Retro Rewind is not installed"
-        detail.text = "The download is about 1.84 GiB. Installation requires about 4.2 GiB free on shared app storage."
+        status.text = getString(R.string.rr_retro_rewind_is_not_installed_02d1)
+        detail.text = getString(R.string.rr_the_download_is_about_gib_e45a)
         progress.visibility = View.GONE
-        primary.text = "Download official pack"
+        primary.text = getString(R.string.rr_download_official_pack_142d)
         primary.contentDescription = primary.text
         primary.setOnClickListener { requestNotificationPermissionOrInstall() }
         primary.visibility = View.VISIBLE
@@ -310,10 +313,10 @@ internal class RetroRewindInstallActivity : Activity() {
     }
 
     private fun renderRetry(message: String) {
-        status.text = "Retro Rewind needs attention"
+        status.text = getString(R.string.rr_retro_rewind_needs_attention_e62d)
         detail.text = message
         progress.visibility = View.GONE
-        primary.text = "Retry installation"
+        primary.text = getString(R.string.rr_retry_installation_3166)
         primary.contentDescription = primary.text
         primary.setOnClickListener { requestNotificationPermissionOrInstall() }
     }
@@ -322,13 +325,13 @@ internal class RetroRewindInstallActivity : Activity() {
         error == "version-update-required" ->
             "Retro Rewind ${latestVersion ?: "a newer release"} requires a newer KartPad build before installation or online play."
         error.startsWith("version-") ->
-            "KartPad could not verify the current official Retro Rewind version. Try again before installing."
-        error.startsWith("space-") -> "Not enough safe app storage is available for this installation."
-        error.startsWith("download-network_failure") -> "The download could not reach the official server."
-        error.startsWith("download-") -> "The official download failed its pinned integrity or protocol checks."
-        error.startsWith("install-") -> "The pack could not be safely verified and installed."
-        error == "recovery" -> "KartPad could not safely recover the previous installation."
-        else -> "Installation failed ($error)."
+            getString(R.string.rr_kartpad_could_not_verify_the_31ce)
+        error.startsWith("space-") -> getString(R.string.rr_not_enough_safe_app_storage_77ec)
+        error.startsWith("download-network_failure") -> getString(R.string.rr_the_download_could_not_reach_1de8)
+        error.startsWith("download-") -> getString(R.string.rr_the_official_download_failed_its_9cb6)
+        error.startsWith("install-") -> getString(R.string.rr_the_pack_could_not_be_632c)
+        error == "recovery" -> getString(R.string.rr_kartpad_could_not_safely_recover_6fd4)
+        else -> getString(R.string.rr_installation_failed_149f, error)
     }
 
     private fun formatBytes(bytes: Long): String {

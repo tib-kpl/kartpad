@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_back_to_game_selection_3a90">Retour à la sélection du jeu</string>
+    <string name="rr_cancel_installation_6bba">Annuler l\'installation</string>
+    <string name="rr_checking_free_space_e439">Vérification de l\'espace libre…</string>
+    <string name="rr_checking_installation_8693">Vérification de l\'installation…</string>
+    <string name="rr_checking_retro_rewind_version_645b">Vérification de la version de Retro Rewind…</string>
+    <string name="rr_connect_to_the_internet_to_6d7d">Connectez-vous à Internet pour continuer. Vous pouvez quitter cet écran.</string>
+    <string name="rr_download_official_pack_142d">Télécharger le pack officiel</string>
+    <string name="rr_downloading_retro_rewind_50c3">Téléchargement de Retro Rewind…</string>
+    <string name="rr_installation_cancelled_the_partial_download_231d">Installation annulée. Le téléchargement partiel a été conservé pour la reprise.</string>
+    <string name="rr_installation_failed_149f">Échec de l\'installation (%1$s).</string>
+    <string name="rr_installed_version_passed_kartpad_s_7ff9">La version installée %1$s a passé les vérifications épinglées de KartPad.</string>
+    <string name="rr_installing_retro_rewind_ad57">Installation de Retro Rewind…</string>
+    <string name="rr_kartpad_could_not_safely_recover_6fd4">KartPad n\'a pas pu récupérer l\'installation précédente en toute sécurité.</string>
+    <string name="rr_kartpad_could_not_verify_the_31ce">KartPad n\'a pas pu vérifier la version officielle actuelle de Retro Rewind. Réessayez avant d\'installer.</string>
+    <string name="rr_not_enough_safe_app_storage_77ec">Pas assez d\'espace de stockage sûr pour cette installation.</string>
+    <string name="rr_notification_permission_is_required_so_4b1a">L\'autorisation de notification est nécessaire pour que cette longue installation reste visible et contrôlable.</string>
+    <string name="rr_optional_community_content_for_extra_ec65">Contenu communautaire facultatif pour des circuits, personnages et le Retro WFC supplémentaires. KartPad télécharge le pack officiel épinglé et le vérifie avant utilisation.</string>
+    <string name="rr_retro_rewind_5387">Retro Rewind %1$s</string>
+    <string name="rr_retro_rewind_is_not_installed_02d1">Retro Rewind n\'est pas installé</string>
+    <string name="rr_retro_rewind_is_ready_35be">Retro Rewind est prêt</string>
+    <string name="rr_retro_rewind_needs_attention_e62d">Retro Rewind demande votre attention</string>
+    <string name="rr_retry_installation_3166">Réessayer l\'installation</string>
+    <string name="rr_the_download_could_not_reach_1de8">Le téléchargement n\'a pas pu joindre le serveur officiel.</string>
+    <string name="rr_the_download_is_about_gib_e45a">Le téléchargement fait environ 1,84 Gio. L\'installation demande environ 4,2 Gio d\'espace libre sur le stockage partagé de l\'app.</string>
+    <string name="rr_the_official_download_failed_its_9cb6">Le téléchargement officiel a échoué aux vérifications d\'intégrité ou de protocole épinglées.</string>
+    <string name="rr_the_pack_could_not_be_632c">Le pack n\'a pas pu être vérifié et installé en toute sécurité.</string>
+    <string name="rr_verifying_the_installed_version_and_b912">Vérification de la version installée et des fichiers requis.</string>
+    <string name="rr_waiting_to_download_ea42">En attente du téléchargement…</string>
+    <string name="rr_you_can_leave_this_screen_f731">Vous pouvez quitter cet écran ; l\'installation continue en arrière-plan.</string>
+</resources>

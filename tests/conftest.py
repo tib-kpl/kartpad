@@ -1,7 +1,7 @@
 """Shared test setup.
 
-The in-game menu text of the Android app lives in res/values/strings_game_menu.xml and
-is referenced from Kotlin as getString(R.string.gm_...). Several contract tests assert on
+The in-game menu and screen text of the Android app lives in res/values/strings_*.xml and
+is referenced from Kotlin as getString(R.string.gm_..., gd_..., rr_..., pr_...). Several contract tests assert on
 the visible English wording in the Kotlin source, so reading a Kotlin file from the
 app expands those references back into the English literal they stand for. The tests
 keep checking the real wording, and a missing or renamed string still fails them.
@@ -14,16 +14,17 @@ import pytest
 
 _REPO = Path(__file__).resolve().parent.parent
 _JAVA = _REPO / "android/app/src/main/java"
-_STRINGS = _REPO / "android/app/src/main/res/values/strings_game_menu.xml"
-_REFERENCE = re.compile(r"getString\(R\.string\.((?:gm|option)_\w+)")
+_STRINGS_DIR = _REPO / "android/app/src/main/res/values"
+_REFERENCE = re.compile(r"getString\(R\.string\.((?:gm|gd|rr|pr|option)_\w+)")
 
 _original_read_text = Path.read_text
 
 
 def _english():
     table = {}
-    for element in ET.parse(_STRINGS).getroot():
-        table[element.get("name")] = element.text or ""
+    for path in sorted(_STRINGS_DIR.glob("strings_*.xml")):
+        for element in ET.parse(path).getroot():
+            table[element.get("name")] = element.text or ""
     return table
 
 
@@ -93,7 +94,7 @@ def _read_text(self, *args, **kwargs):
         in_app = _JAVA in self.resolve().parents and self.suffix == ".kt"
     except OSError:
         in_app = False
-    if in_app and _STRINGS.exists() and ("R.string.gm_" in text or "R.string.option_" in text):
+    if in_app and _REFERENCE.search(text):
         return _expand(text)
     return text
 
