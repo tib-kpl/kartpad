@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="game_language_title">Langue du jeu</string>
-    <string name="game_language_label">Langue du jeu :</string>
-    <string name="game_language_desc">Langue du jeu : %1$s</string>
-    <string name="game_language_automatic">Comme KartPad</string>
-    <string name="game_language_saved">Langue du jeu enregistrée. Elle s\'applique au prochain démarrage du jeu ; fermez d\'abord complètement KartPad depuis les applications récentes si un jeu est en pause.</string>
-</resources>

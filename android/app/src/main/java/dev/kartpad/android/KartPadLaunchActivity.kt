@@ -653,22 +653,6 @@ open class KartPadChooserActivity : Activity() {
                     if (orientation == LinearLayout.HORIZONTAL) 1f else 0f).apply { marginStart = dp(16) })
         }
         column.addView(footer, layout())
-        val gameLanguage = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(label(getString(R.string.game_language_label), 13f, true), LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
-            addView(link(KartPadGameLanguage.currentLabel(this@KartPadChooserActivity) + "  ⌄") {
-                KartPadGameLanguage.show(this@KartPadChooserActivity) {
-                    preferredLaunch.consumed = true
-                    rebuildContent()
-                    showStatus(getString(R.string.game_language_saved))
-                }
-            }.apply {
-                setTextColor(primaryTextColor)
-                contentDescription = getString(R.string.game_language_desc, KartPadGameLanguage.currentLabel(this@KartPadChooserActivity))
-            })
-        }
-        column.addView(gameLanguage, layout())
         val contentWidth = dp(minOf(1040, maxOf(0, config.screenWidthDp - 48)))
         val scroll = ScrollView(this).apply {
             isFillViewport = true
