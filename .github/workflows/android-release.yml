@@ -31,6 +31,8 @@ jobs:
           git clone --recurse-submodules https://github.com/dolphin-emu/dolphin.git ref/upstream/dolphin
           git -C ref/upstream/dolphin checkout 4f8af23db516d8b6e9cd00e7b261a65b026514a8
           git -C ref/upstream/dolphin submodule update --init --recursive
+      - name: ripgrep for the build scripts
+        run: brew list ripgrep >/dev/null 2>&1 || brew install ripgrep
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - name: Cache pinned toolchain
