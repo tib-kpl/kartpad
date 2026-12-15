@@ -14,7 +14,7 @@ class FreshInstallPromptTest(unittest.TestCase):
         self.assertIn("fun notImported(filesDir: File): Boolean = !installed(filesDir).exists()", storage)
         self.assertIn("removalError == null &&", launcher)
         self.assertIn("KartPadGameDataStorage.notImported(filesDir)", launcher)
-        prompt = launcher.index('showStatus("Import your game data to start playing.")')
+        prompt = launcher.index('showStatus(getString(R.string.launcher_import_prompt))')
         error = launcher.index("showStatus(gameDataError)")
         self.assertLess(prompt, error, "the import prompt must win over the raw validation error")
         # Damaged or partial imports still get the specific diagnostic.

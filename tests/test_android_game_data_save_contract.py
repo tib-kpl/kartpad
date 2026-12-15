@@ -53,8 +53,8 @@ class AndroidGameDataSaveContractTests(unittest.TestCase):
         self.assertIn("pendingProfile = profile", launcher)
         self.assertIn('"READY TO PLAY"', launcher)
         self.assertIn('"BASE GAME REQUIRED"', launcher)
-        self.assertIn('"Import Game"', launcher)
-        self.assertIn('"Set Up Game"', launcher)
+        self.assertIn('R.string.mode_import', launcher)
+        self.assertIn('R.string.mode_setup_game', launcher)
         self.assertIn("setImageResource(R.drawable.kartpad_racing_mark)", launcher)
         for icon in (
             "ic_kartpad_checkered_flag",
@@ -66,7 +66,7 @@ class AndroidGameDataSaveContractTests(unittest.TestCase):
             self.assertIn("android:pathData=", vector)
         self.assertIn("KartPadGameDataStorage.validationError(filesDir)", launcher)
         self.assertIn("KartPadGameDataStorage.ensureRuntimePath(filesDir)", launcher)
-        self.assertIn("Validated game data could not be configured for the runtime.", launcher)
+        self.assertIn("R.string.launcher_data_unconfigured", launcher)
         self.assertIn("original.isEnabled = true", launcher)
         self.assertIn("pendingProfile?.takeIf { gameDataReady }", launcher)
         self.assertIn("EXTRA_DEBUG_GAME_DATA_VALID", launcher)

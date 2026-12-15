@@ -57,17 +57,27 @@ open class KartPadChooserActivity : Activity() {
     private val secondaryForeground get() = if (darkMode) Color.rgb(170, 170, 170) else Color.rgb(94, 94, 94)
     private val racingRed get() = if (darkMode) Color.rgb(255, 51, 66) else Color.rgb(204, 9, 31)
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+    }
+
     private fun rebuildContent() {
         setContentView(buildContent())
         original.setOnClickListener { selectMode("base") }
         retro.setOnClickListener { selectMode("retro_rewind") }
     }
 
+    /** Same order as [KartPadPreferredGame.values]. */
+    private fun preferredLabels() = arrayOf(
+        getString(R.string.pref_ask), getString(R.string.pref_original), "Retro Rewind",
+    )
+
     private fun updatePreferenceLabel() {
         val value = KartPadPreferredGame.read(filesDir)
         val index = KartPadPreferredGame.values.indexOf(value).coerceAtLeast(0)
-        preferenceButton.text = KartPadPreferredGame.labels[index] + "  ⌄"
-        preferenceButton.contentDescription = "On launch: " + KartPadPreferredGame.labels[index]
+        val label = preferredLabels()[index]
+        preferenceButton.text = label + "  ⌄"
+        preferenceButton.contentDescription = getString(R.string.launcher_on_launch_desc, label)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -102,9 +112,9 @@ open class KartPadChooserActivity : Activity() {
         file.delete()
         if (message.isEmpty()) return false
         AlertDialog.Builder(this)
-            .setTitle("The game stopped")
+            .setTitle(R.string.launcher_game_stopped)
             .setMessage(message)
-            .setPositiveButton("OK", null)
+            .setPositiveButton(R.string.action_ok, null)
             .show()
         return true
     }
@@ -121,7 +131,7 @@ open class KartPadChooserActivity : Activity() {
             original.isEnabled = true
             retro.isEnabled = true
             refreshModeCards()
-            hideStatus("Current game paused")
+            hideStatus(getString(R.string.launcher_game_paused))
             return
         }
         if (pendingProfile == null) {
@@ -159,7 +169,7 @@ open class KartPadChooserActivity : Activity() {
         val forceGameDataValid = BuildConfig.DEBUG && !BuildConfig.GAME_RUNTIME &&
             intent.getBooleanExtra(EXTRA_DEBUG_GAME_DATA_VALID, false)
         retroInstalled = false
-        showStatus("Checking game data and Retro Rewind ${RetroRewindRelease.VERSION}…")
+        showStatus(getString(R.string.launcher_checking_data, RetroRewindRelease.VERSION))
         progress.visibility = View.VISIBLE
         original.isEnabled = false
         retro.isEnabled = false
@@ -171,7 +181,7 @@ open class KartPadChooserActivity : Activity() {
                 else -> KartPadGameDataStorage.validationError(filesDir) ?: runCatching {
                     KartPadGameDataStorage.ensureRuntimePath(filesDir)
                 }.exceptionOrNull()?.let {
-                    "Validated game data could not be configured for the runtime."
+                    getString(R.string.launcher_data_unconfigured)
                 }
             }
             val gameDataValid = gameDataError == null
@@ -200,13 +210,13 @@ open class KartPadChooserActivity : Activity() {
                 retro.isEnabled = true
                 refreshModeCards()
                 if (gameDataNotImported) {
-                    showStatus("Import your game data to start playing.")
+                    showStatus(getString(R.string.launcher_import_prompt))
                 } else if (gameDataError != null) {
                     showStatus(gameDataError)
                 } else if (valid) {
-                    hideStatus("Original and Retro Rewind ${RetroRewindRelease.VERSION} are ready")
+                    hideStatus(getString(R.string.launcher_ready_both, RetroRewindRelease.VERSION))
                 } else {
-                    hideStatus("Original is ready; Retro Rewind is optional")
+                    hideStatus(getString(R.string.launcher_ready_original))
                 }
                 Log.i(LOG_TAG, "A3 mode chooser retro-installed=$valid")
                 val automaticProfile = preferredLaunch.choose(
@@ -228,17 +238,17 @@ open class KartPadChooserActivity : Activity() {
                 finish()
             } else {
                 AlertDialog.Builder(this)
-                    .setTitle("Switch on Next Launch")
-                    .setMessage("Fully close KartPad from Recents and reopen it to switch games. Saved progress and controls are kept; unsaved race progress is not carried over. Resume does not apply pending changes.")
-                    .setNegativeButton("Cancel", null)
-                    .setPositiveButton("Use on Next Launch") { _, _ ->
+                    .setTitle(R.string.launcher_switch_title)
+                    .setMessage(R.string.launcher_switch_message)
+                    .setNegativeButton(R.string.action_cancel, null)
+                    .setPositiveButton(R.string.launcher_use_next) { _, _ ->
                         val file = android.util.AtomicFile(requestedProfileFile())
                         requestedProfileFile().parentFile?.mkdirs()
                         runCatching {
                             val output = file.startWrite()
                             try { output.write(profile.toByteArray()); file.finishWrite(output) }
                             catch (error: Throwable) { file.failWrite(output); throw error }
-                        }.onFailure { showStatus("The next-launch choice could not be saved.") }
+                        }.onFailure { showStatus(getString(R.string.launcher_next_save_failed)) }
                     }.show()
             }
             return
@@ -288,20 +298,16 @@ open class KartPadChooserActivity : Activity() {
     private fun askForGamePack() {
         val update = KartPadGamePack.hasOlderPack(this)
         AlertDialog.Builder(this)
-            .setTitle(if (update) "This KartPad needs a new game pack" else "Add your game pack")
+            .setTitle(if (update) R.string.pack_title_update else R.string.pack_title_add)
             .setMessage(
-                (if (update) "This update changed how KartPad loads the game, so your current game pack no longer fits. "
-                else "KartPad does not include the game. ") +
-                    "On a Windows, Mac or Linux computer, " +
-                    "use PadMint to build a game pack from your own Mario Kart Wii disc, " +
-                    "copy the file to this device, then choose it here. " +
-                    "KartPad asks again only when an update needs a new game pack.",
+                getString(if (update) R.string.pack_msg_update_prefix else R.string.pack_msg_add_prefix) +
+                    getString(R.string.pack_msg_body),
             )
-            .setNegativeButton("Get PadMint") { _, _ ->
+            .setNegativeButton(R.string.pack_get_padmint) { _, _ ->
                 startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(KartPadGamePack.PADMINT_URL)))
             }
-            .setNeutralButton("Cancel") { _, _ -> pendingProfile = null }
-            .setPositiveButton("Choose file") { _, _ ->
+            .setNeutralButton(R.string.action_cancel) { _, _ -> pendingProfile = null }
+            .setPositiveButton(R.string.pack_choose_file) { _, _ ->
                 startActivityForResult(
                     Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE)
@@ -342,9 +348,9 @@ open class KartPadChooserActivity : Activity() {
         runCatching {
             startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
         }.onFailure {
-            AlertDialog.Builder(this).setTitle("Could Not Open Link")
-                .setMessage("Open this link in a browser: $url")
-                .setPositiveButton("OK", null).show()
+            AlertDialog.Builder(this).setTitle(R.string.link_error_title)
+                .setMessage(getString(R.string.link_error_message, url))
+                .setPositiveButton(R.string.action_ok, null).show()
         }
     }
 
@@ -364,14 +370,14 @@ open class KartPadChooserActivity : Activity() {
     private fun showUpdate() {
         val update = KartPadUpdateCheck.known(this) ?: return
         val paused = if (pausedProfile() != null) {
-            "\n\nThe game paused in the background will close, so save first."
+            getString(R.string.update_paused_note)
         } else ""
         val dialog = AlertDialog.Builder(this)
-            .setTitle("KartPad ${update.version} is out")
-            .setMessage("You have ${BuildConfig.VERSION_NAME}. KartPad can download the update and install it over this one. Your saves and game data stay.$paused")
-            .setNeutralButton("Release Notes") { _, _ -> openWeb(update.pageUrl) }
-            .setNegativeButton("Not Now", null)
-        if (update.apkUrl != null) dialog.setPositiveButton("Update Now") { _, _ -> startUpdate(update) }
+            .setTitle(getString(R.string.update_title, update.version))
+            .setMessage(getString(R.string.update_message, BuildConfig.VERSION_NAME, paused))
+            .setNeutralButton(R.string.update_release_notes) { _, _ -> openWeb(update.pageUrl) }
+            .setNegativeButton(R.string.update_not_now, null)
+        if (update.apkUrl != null) dialog.setPositiveButton(R.string.update_now) { _, _ -> startUpdate(update) }
         dialog.show()
     }
 
@@ -382,24 +388,24 @@ open class KartPadChooserActivity : Activity() {
             return
         }
         AlertDialog.Builder(this)
-            .setTitle("Allow KartPad to Install Updates")
-            .setMessage("Android asks once before an app can install its own updates. On the next screen, turn on Allow from this source, then come back to KartPad.")
-            .setPositiveButton("Continue") { _, _ ->
+            .setTitle(R.string.update_allow_title)
+            .setMessage(R.string.update_allow_message)
+            .setPositiveButton(R.string.action_continue) { _, _ ->
                 updateAfterSettings = update
                 runCatching {
                     startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
                 }.onFailure {
                     updateAfterSettings = null
-                    showUpdateFailed(update, "Android's settings couldn't be opened.")
+                    showUpdateFailed(update, getString(R.string.update_settings_failed))
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .show()
     }
 
     private fun downloadUpdate(update: KartPadUpdateCheck.Update) {
         val label = TextView(this).apply {
-            text = "Connecting to GitHub…"
+            text = getString(R.string.update_connecting)
             setPadding(0, 0, 0, dp(12))
         }
         val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
@@ -414,9 +420,9 @@ open class KartPadChooserActivity : Activity() {
         }
         updateCancelled = false
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Updating to KartPad ${update.version}")
+            .setTitle(getString(R.string.update_progress_title, update.version))
             .setView(content)
-            .setNegativeButton("Cancel") { _, _ -> updateCancelled = true }
+            .setNegativeButton(R.string.action_cancel) { _, _ -> updateCancelled = true }
             .setCancelable(false)
             .show()
         listenForInstall(update, dialog)
@@ -428,14 +434,14 @@ open class KartPadChooserActivity : Activity() {
                         if (total > 0) {
                             bar.isIndeterminate = false
                             bar.progress = (done * 1000 / total).toInt()
-                            label.text = "Downloading: ${done / 1_048_576} of ${total / 1_048_576} MB"
+                            label.text = getString(R.string.update_downloading_of, done / 1_048_576, total / 1_048_576)
                         } else {
-                            label.text = "Downloading: ${done / 1_048_576} MB"
+                            label.text = getString(R.string.update_downloading, done / 1_048_576)
                         }
                     }
                 }) { updateCancelled }
                 runOnUiThread {
-                    label.text = "Download checked. Android will ask you to confirm the update. KartPad closes when it's done; open it again."
+                    label.text = getString(R.string.update_downloaded)
                     bar.isIndeterminate = true
                     dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.isEnabled = false
                 }
@@ -494,11 +500,11 @@ open class KartPadChooserActivity : Activity() {
 
     private fun showUpdateFailed(update: KartPadUpdateCheck.Update, reason: String?) {
         val dialog = AlertDialog.Builder(this)
-            .setTitle("The Update Didn't Finish")
-            .setMessage((reason?.takeIf { it.isNotBlank() } ?: "Something went wrong.") +
-                "\n\nYou can also download the APK in your browser and install it over KartPad.")
-            .setNegativeButton("Close", null)
-        update.apkUrl?.let { url -> dialog.setPositiveButton("Download in Browser") { _, _ -> openWeb(url) } }
+            .setTitle(R.string.update_failed_title)
+            .setMessage((reason?.takeIf { it.isNotBlank() } ?: getString(R.string.update_failed_default)) +
+                getString(R.string.update_failed_hint))
+            .setNegativeButton(R.string.action_close, null)
+        update.apkUrl?.let { url -> dialog.setPositiveButton(R.string.update_download_browser) { _, _ -> openWeb(url) } }
         dialog.show()
     }
 
@@ -515,17 +521,17 @@ open class KartPadChooserActivity : Activity() {
                 else -> "SETUP NEEDED"
             }
             val action = when {
-                current == profile -> "Resume Game"
-                current != null -> "Use on Next Launch"
-                ready -> "Play Game"
-                isRetro -> "Set Up Game"
-                else -> "Import Game"
+                current == profile -> getString(R.string.mode_resume)
+                current != null -> getString(R.string.launcher_use_next)
+                ready -> getString(R.string.mode_play)
+                isRetro -> getString(R.string.mode_setup_game)
+                else -> getString(R.string.mode_import)
             }
             val note = if (isRetro) {
-                if (retroInstalled) "Installed pack · ${RetroRewindRelease.VERSION}"
-                else "Official pack · ${RetroRewindRelease.VERSION} · downloaded in the app"
-            } else if (gameDataReady) "Game data imported"
-            else "PAL (Europe) · ISO / WBFS / RVZ · RMCP01 rev 0"
+                if (retroInstalled) getString(R.string.mode_note_installed, RetroRewindRelease.VERSION)
+                else getString(R.string.mode_note_official, RetroRewindRelease.VERSION)
+            } else if (gameDataReady) getString(R.string.mode_note_imported)
+            else getString(R.string.mode_note_pal)
             button.update(badge, action, note, current == profile || (current == null && !isRetro))
         }
     }
@@ -556,7 +562,7 @@ open class KartPadChooserActivity : Activity() {
         }
         header.addView(brand, LinearLayout.LayoutParams(if (stackedHeader) -1 else 0, -2, if (stackedHeader) 0f else 1f))
         val discord = link("Discord") { openWeb("https://discord.gg/xwHfUD2bxW") }.apply {
-            contentDescription = "Open KartPad Discord"
+            contentDescription = getString(R.string.header_open_discord)
             setTextColor(primaryTextColor)
             setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_kartpad_discord, 0, 0, 0)
             compoundDrawableTintList = ColorStateList.valueOf(if (darkMode) Color.rgb(188, 190, 255) else Color.rgb(81, 89, 171))
@@ -570,7 +576,7 @@ open class KartPadChooserActivity : Activity() {
         val theme = ImageButton(this).apply {
             setImageResource(if (darkMode) R.drawable.ic_kartpad_moon else R.drawable.ic_kartpad_sun)
             imageTintList = ColorStateList.valueOf(primaryTextColor)
-            contentDescription = if (darkMode) "Switch to light mode" else "Switch to dark mode"
+            contentDescription = getString(if (darkMode) R.string.header_to_light else R.string.header_to_dark)
             tooltipText = contentDescription
             setPadding(dp(12), dp(12), dp(12), dp(12))
             background = RippleDrawable(ColorStateList.valueOf(Color.argb(40, 128, 128, 128)),
@@ -586,11 +592,18 @@ open class KartPadChooserActivity : Activity() {
             }
         }
         header.addView(theme, LinearLayout.LayoutParams(dp(48), dp(48)).apply { marginEnd = dp(16) })
-        updateLink = link("Update available") { showUpdate() }.apply {
+        updateLink = link(getString(R.string.header_update_available)) { showUpdate() }.apply {
             visibility = if (KartPadUpdateCheck.known(this@KartPadChooserActivity) != null) View.VISIBLE else View.GONE
         }
         header.addView(updateLink)
-        header.addView(link("Help") { showSetupHelp() })
+        header.addView(link(getString(R.string.language_link)) {
+            KartPadLanguage.show(this) {
+                // Apply the language without triggering preferred-game autostart.
+                preferredLaunch.consumed = true
+                recreate()
+            }
+        })
+        header.addView(link(getString(R.string.header_help)) { showSetupHelp() })
         column.addView(header, layout(dp(if (compact) 16 else 28)))
         original = ModeButton(this, "Mario Kart Wii", compact, false, darkMode).apply {
             id = R.id.kartpad_mode_original
@@ -608,26 +621,26 @@ open class KartPadChooserActivity : Activity() {
         column.addView(divider(), LinearLayout.LayoutParams(-1, dp(1)).apply { bottomMargin = dp(10) })
         progress = ProgressBar(this).apply { isIndeterminate = true }
         column.addView(progress, LinearLayout.LayoutParams(dp(24), dp(24)).apply { gravity = Gravity.CENTER_HORIZONTAL })
-        status = label("Checking game data…", 13f, true).apply {
+        status = label(getString(R.string.launcher_checking), 13f, true).apply {
             id = R.id.kartpad_mode_status
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         column.addView(status, layout())
-        preferenceButton = link("Ask every time") { showPreferredGame() }.apply { setTextColor(primaryTextColor) }
+        preferenceButton = link(getString(R.string.pref_ask)) { showPreferredGame() }.apply { setTextColor(primaryTextColor) }
         updatePreferenceLabel()
         val launchChoice = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            addView(label("On launch:", 13f, true), LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
+            addView(label(getString(R.string.launcher_on_launch), 13f, true), LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) })
             addView(preferenceButton)
             if (KartPadNativeRuntime.isAvailable()) {
-                addView(label("Graphics:", 13f, true), LinearLayout.LayoutParams(-2, -2).apply {
+                addView(label(getString(R.string.launcher_graphics), 13f, true), LinearLayout.LayoutParams(-2, -2).apply {
                     marginStart = dp(16)
                     marginEnd = dp(8)
                 })
                 addView(link(KartPadNativeRuntime.label(filesDir) + "  ⌄") { showGraphicsEngine() }.apply {
                     setTextColor(primaryTextColor)
-                    contentDescription = "Graphics: " + KartPadNativeRuntime.label(filesDir)
+                    contentDescription = getString(R.string.launcher_graphics_desc, KartPadNativeRuntime.label(filesDir))
                 })
             }
         }
@@ -635,7 +648,7 @@ open class KartPadChooserActivity : Activity() {
             orientation = if (largeText || config.screenWidthDp < 650) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(launchChoice)
-            addView(label("Return here anytime from the in-game menu.", 13f, true).apply { gravity = Gravity.END },
+            addView(label(getString(R.string.launcher_return_hint), 13f, true).apply { gravity = Gravity.END },
                 LinearLayout.LayoutParams(if (orientation == LinearLayout.HORIZONTAL) 0 else -1, -2,
                     if (orientation == LinearLayout.HORIZONTAL) 1f else 0f).apply { marginStart = dp(16) })
         }
@@ -662,44 +675,44 @@ open class KartPadChooserActivity : Activity() {
     private fun showPreferredGame() {
         preferredLaunch.consumed = true
         AlertDialog.Builder(this)
-            .setTitle("Preferred Game on Next Launch")
-            .setSingleChoiceItems(KartPadPreferredGame.labels,
+            .setTitle(R.string.pref_title)
+            .setSingleChoiceItems(preferredLabels(),
                 KartPadPreferredGame.values.indexOf(KartPadPreferredGame.read(filesDir))) { dialog, which ->
                 runCatching { KartPadPreferredGame.write(filesDir, KartPadPreferredGame.values[which]) }
                     .onSuccess {
                         dialog.dismiss()
                         updatePreferenceLabel()
-                        showStatus("Saved for next launch. Game data will be checked before starting.")
+                        showStatus(getString(R.string.pref_saved))
                     }
                     .onFailure {
                         dialog.dismiss()
-                        showStatus("The preferred game could not be saved. Please try again.")
+                        showStatus(getString(R.string.pref_failed))
                     }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .show()
     }
 
     private fun showGraphicsEngine() {
         val current = KartPadNativeRuntime.engines.indexOf(KartPadNativeRuntime.engine(filesDir))
         AlertDialog.Builder(this)
-            .setTitle("Graphics Engine")
+            .setTitle(R.string.gfx_title)
             .setSingleChoiceItems(KartPadNativeRuntime.labels, current) { dialog, which ->
                 dialog.dismiss()
                 runCatching { KartPadNativeRuntime.setEngine(filesDir, KartPadNativeRuntime.engines[which]) }
                     .onSuccess {
                         rebuildContent()
-                        val engine = if (which == 0) "Classic graphics" else "WiiCompiled 0.9 graphics (beta)"
+                        val engine = getString(if (which == 0) R.string.gfx_classic else R.string.gfx_beta)
                         showStatus(if (pausedProfile() != null)
-                            "$engine on next launch. Fully close KartPad from Recents and reopen it; Resume keeps the current graphics."
-                            else if (which == 0) "$engine from the next game start."
+                            getString(R.string.gfx_paused_next, engine)
+                            else if (which == 0) getString(R.string.gfx_next_start, engine)
                             else if (KartPadNativeRuntime.isLikelyAdreno())
-                                "$engine from the next game start. This phone has a Qualcomm Adreno GPU, and the beta doesn't have KartPad's Adreno fixes yet; switch back to Classic if characters or track textures are missing."
-                            else "$engine from the next game start. If anything looks wrong, switch back to Classic here.")
+                                getString(R.string.gfx_adreno, engine)
+                            else getString(R.string.gfx_if_wrong, engine))
                     }
-                    .onFailure { showStatus("The graphics setting could not be saved. Please try again.") }
+                    .onFailure { showStatus(getString(R.string.gfx_save_failed)) }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.action_cancel, null)
             .show()
     }
 
@@ -712,38 +725,30 @@ open class KartPadChooserActivity : Activity() {
             column.addView(label(title, 22f).apply { isAccessibilityHeading = true }, layout(dp(12)))
             column.addView(label(body, 16f, true), layout(dp(24)))
         }
-        section("1. Import Mario Kart Wii",
-            "Use your own PAL (Europe) Mario Kart Wii (RMCP01). Easiest: in Dolphin on a computer, right-click the game, " +
-                "choose Properties, Filesystem, then right-click the disc and choose Extract Entire Disc. Copy that folder " +
-                "(or a zip of it) to this phone and tap Import Game. A disc image also works if you have your own Wii's common key.")
-        section("2. Add Retro Rewind, if you want it",
-            "Import Mario Kart Wii first, then choose Retro Rewind. KartPad can download and install the official ${RetroRewindRelease.VERSION} pack. You do not need to import a second disc.")
-        section("Stuck on a step?",
-            "The GitHub guides cover supported files, free space, installation and common problems. When reporting a problem, include your device, the exact steps and reviewed device logs when possible.")
-        column.addView(link("Setup Guide on GitHub") { openGuide("INSTALL_ANDROID.md") }, layout())
-        column.addView(link("Troubleshooting on GitHub") { openGuide("SUPPORT.md") }, layout())
-        column.addView(link("Report a Problem…") {
+        section(getString(R.string.help_s1_title), getString(R.string.help_s1_body))
+        section(getString(R.string.help_s2_title), getString(R.string.help_s2_body, RetroRewindRelease.VERSION))
+        section(getString(R.string.help_s3_title), getString(R.string.help_s3_body))
+        column.addView(link(getString(R.string.help_setup_guide)) { openGuide("INSTALL_ANDROID.md") }, layout())
+        column.addView(link(getString(R.string.help_troubleshooting)) { openGuide("SUPPORT.md") }, layout())
+        column.addView(link(getString(R.string.help_report)) {
             startActivity(Intent(this, KartPadProblemReportActivity::class.java))
         }, layout())
-        column.addView(label("KartPad ${BuildConfig.VERSION_NAME} · Build ${BuildConfig.VERSION_CODE}", 13f, true), layout(dp(12)))
+        column.addView(label(getString(R.string.help_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), 13f, true), layout(dp(12)))
         // Only before a game starts in this process: a loaded pack stays in use
         // until KartPad restarts, and the new one is used from the next launch.
         if (KartPadGamePack.required && !KartPadGamePack.bundled && KartPadGamePack.isInstalled(this) &&
             pausedProfile() == null) {
             column.addView(Button(this).apply {
-                text = "Replace Game Pack…"
+                text = getString(R.string.help_replace_pack)
                 isAllCaps = false
                 setTextColor(secondaryForeground)
                 setBackgroundColor(Color.TRANSPARENT)
                 setOnClickListener {
                     AlertDialog.Builder(this@KartPadChooserActivity)
-                        .setTitle("Replace Game Pack")
-                        .setMessage(
-                            "Choose a game pack PadMint made for this version of KartPad. " +
-                                "It replaces the current one; your saves and game data stay as they are.",
-                        )
-                        .setNegativeButton("Cancel", null)
-                        .setPositiveButton("Choose file") { _, _ ->
+                        .setTitle(R.string.replace_title)
+                        .setMessage(R.string.replace_message)
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .setPositiveButton(R.string.pack_choose_file) { _, _ ->
                             pendingProfile = null
                             startActivityForResult(
                                 Intent(Intent.ACTION_OPEN_DOCUMENT)
@@ -757,16 +762,16 @@ open class KartPadChooserActivity : Activity() {
             }, layout(0))
         }
         column.addView(Button(this).apply {
-            text = "Export Private Diagnostics…"
+            text = getString(R.string.export_button)
             isAllCaps = false
             setTextColor(secondaryForeground)
             setBackgroundColor(Color.TRANSPARENT)
             setOnClickListener {
                 AlertDialog.Builder(this@KartPadChooserActivity)
-                    .setTitle("Export Private Diagnostics")
-                    .setMessage("Save recent runtime logs and any retained app crash/hang traces to a location you choose. Traces may contain local paths, network information or other personal details. No game images, saves, profiles, or signing material are copied. Keep this file private and review it before sharing.")
-                    .setNegativeButton("Cancel", null)
-                    .setPositiveButton("Save Locally…") { _, _ ->
+                    .setTitle(R.string.export_title)
+                    .setMessage(R.string.export_message)
+                    .setNegativeButton(R.string.action_cancel, null)
+                    .setPositiveButton(R.string.export_save) { _, _ ->
                         val sessions = runCatching { KartPadDiagnosticExport.sessions(this@KartPadChooserActivity) }.getOrDefault(emptyList())
                         if (sessions.isEmpty()) {
                             // Early startup failures still have OS exit history, even without console.log.
@@ -777,32 +782,32 @@ open class KartPadChooserActivity : Activity() {
                                 putExtra(Intent.EXTRA_TITLE, "KartPad-private-diagnostics.zip")
                             }, REQUEST_DIAGNOSTICS)
                         }
-                        else AlertDialog.Builder(this@KartPadChooserActivity).setTitle("Choose the game session")
-                            .setItems(sessions.map { "${it.profileLabel}\nLast written: ${java.util.Date(it.modified)}" }.toTypedArray()) { _, index ->
+                        else AlertDialog.Builder(this@KartPadChooserActivity).setTitle(R.string.export_choose_session)
+                            .setItems(sessions.map { getString(R.string.export_last_written, it.profileLabel, java.util.Date(it.modified).toString()) }.toTypedArray()) { _, index ->
                                 exportSession = sessions[index].id
                                 startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                                     addCategory(Intent.CATEGORY_OPENABLE)
                                     type = "application/zip"
                                     putExtra(Intent.EXTRA_TITLE, "KartPad-private-diagnostics.zip")
                                 }, REQUEST_DIAGNOSTICS)
-                            }.setNegativeButton("Back", null).show()
+                            }.setNegativeButton(R.string.action_back, null).show()
                     }.show()
             }
         }, layout(0))
 
         if (pausedProfile() == null && KartPadSaveStorage.hasPendingGhost(filesDir)) {
             column.addView(Button(this).apply {
-                text = "Cancel Pending Ghost Import…"
+                text = getString(R.string.ghost_button)
                 setOnClickListener {
                     AlertDialog.Builder(this@KartPadChooserActivity)
-                        .setTitle("Cancel Pending Ghost Import?")
-                        .setMessage("Remove the pending request so you can start the game again. Current saves and retained backups stay as they are; this does not undo an import that already completed.")
-                        .setNegativeButton("Keep Import", null)
-                        .setPositiveButton("Cancel Import") { _, _ ->
+                        .setTitle(R.string.ghost_title)
+                        .setMessage(R.string.ghost_message)
+                        .setNegativeButton(R.string.ghost_keep, null)
+                        .setPositiveButton(R.string.ghost_cancel) { _, _ ->
                             if (pausedProfile() == null) runCatching {
                                 KartPadSaveStorage.cancelPendingGhost(filesDir)
                             }.onSuccess { visibility = View.GONE }
-                                .onFailure { showStatus("The pending ghost import could not be cancelled.") }
+                                .onFailure { showStatus(getString(R.string.ghost_failed)) }
                         }.show()
                 }
             }, layout(0))
@@ -810,17 +815,17 @@ open class KartPadChooserActivity : Activity() {
 
         if (pausedProfile() == null && KartPadRatingStorage.hasPending(filesDir)) {
             column.addView(Button(this).apply {
-                text = "Cancel Staged Rating Restore…"
+                text = getString(R.string.rating_button)
                 setOnClickListener {
                     AlertDialog.Builder(this@KartPadChooserActivity)
-                        .setTitle("Cancel Staged Rating Restore?")
-                        .setMessage("Remove the pending request so you can start the game again. Current ratings and retained backups will stay as they are; this does not undo a restore that already completed.")
-                        .setNegativeButton("Keep Restore", null)
-                        .setPositiveButton("Cancel Restore") { _, _ ->
+                        .setTitle(R.string.rating_title)
+                        .setMessage(R.string.rating_message)
+                        .setNegativeButton(R.string.rating_keep, null)
+                        .setPositiveButton(R.string.rating_cancel) { _, _ ->
                             if (pausedProfile() == null) runCatching {
                                 KartPadRatingStorage.cancelPending(filesDir)
                             }.onSuccess { visibility = View.GONE }
-                                .onFailure { showStatus("The staged rating restore could not be cancelled.") }
+                                .onFailure { showStatus(getString(R.string.rating_failed)) }
                         }.show()
                 }
             }, layout(0))
@@ -828,7 +833,7 @@ open class KartPadChooserActivity : Activity() {
 
         if (pausedProfile() == null) column.addView(Button(this).apply {
             fun refresh() {
-                text = "Renderer Validation: " + if (KartPadRendererDiagnostics.enabled(context)) "On" else "Off"
+                text = getString(R.string.renderer_button, getString(if (KartPadRendererDiagnostics.enabled(context)) R.string.renderer_on else R.string.renderer_off))
             }
             refresh()
             isAllCaps = false
@@ -837,12 +842,12 @@ open class KartPadChooserActivity : Activity() {
             setOnClickListener {
                 val enable = !KartPadRendererDiagnostics.enabled(context)
                 AlertDialog.Builder(this@KartPadChooserActivity)
-                    .setTitle("Renderer Validation")
-                    .setMessage("Checks the actual game renderer and enables buffer bounds protection. This may slow the game down; it is a diagnostic mode, not a graphics fix. Applies when you next open a game. After reproducing once, close KartPad, reopen this chooser and export private diagnostics. Turn it off here for normal play.")
-                    .setNegativeButton("Cancel", null)
-                    .setPositiveButton(if (enable) "Enable" else "Turn Off") { _, _ ->
+                    .setTitle(R.string.renderer_title)
+                    .setMessage(R.string.renderer_message)
+                    .setNegativeButton(R.string.action_cancel, null)
+                    .setPositiveButton(if (enable) R.string.action_enable else R.string.action_turn_off) { _, _ ->
                         if (!KartPadRendererDiagnostics.setEnabled(context, enable)) {
-                            showStatus("The diagnostic setting could not be saved. Please try again.")
+                            showStatus(getString(R.string.renderer_failed))
                         }
                         refresh()
                     }.show()
@@ -851,7 +856,7 @@ open class KartPadChooserActivity : Activity() {
 
 
         column.addView(Button(this).apply {
-            text = "Character Graphics Test…"
+            text = getString(R.string.chargfx_button)
             isAllCaps = false
             setTextColor(secondaryForeground)
             setBackgroundColor(Color.TRANSPARENT)
@@ -859,8 +864,8 @@ open class KartPadChooserActivity : Activity() {
         }, layout(0))
 
         val scroll = ScrollView(this).apply { addView(column) }
-        AlertDialog.Builder(this).setTitle("Getting Started").setView(scroll)
-            .setPositiveButton("Done", null).show()
+        AlertDialog.Builder(this).setTitle(R.string.help_title).setView(scroll)
+            .setPositiveButton(R.string.action_done, null).show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -871,7 +876,7 @@ open class KartPadChooserActivity : Activity() {
                 pendingProfile = null
                 return
             }
-            showStatus("Adding your game pack…")
+            showStatus(getString(R.string.pack_adding))
             KartPadGamePack.importInBackground(this, source) { error ->
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread
@@ -879,12 +884,12 @@ open class KartPadChooserActivity : Activity() {
                         pendingProfile = null
                         // A dialog, because the status line is reused by the game-data check.
                         AlertDialog.Builder(this)
-                            .setTitle("Game pack not added")
+                            .setTitle(R.string.pack_not_added)
                             .setMessage(error)
-                            .setPositiveButton("OK", null)
+                            .setPositiveButton(R.string.action_ok, null)
                             .show()
                     } else {
-                        showStatus("Game pack added.")
+                        showStatus(getString(R.string.pack_added))
                         pendingProfile?.let { profile -> pendingProfile = null; selectMode(profile) }
                     }
                 }
@@ -893,16 +898,15 @@ open class KartPadChooserActivity : Activity() {
         }
         if (requestCode != REQUEST_DIAGNOSTICS || resultCode != RESULT_OK) return
         val destination = data?.data ?: return
-        val session = exportSession ?: run { showStatus("Choose the game session again before exporting."); return }
-        showStatus("Exporting private diagnostics…")
+        val session = exportSession ?: run { showStatus(getString(R.string.diag_choose_again)); return }
+        showStatus(getString(R.string.diag_exporting))
         validator.execute {
             val succeeded = runCatching {
                 KartPadDiagnosticExport.write(applicationContext, destination, session)
             }.isSuccess
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) showStatus(
-                    if (succeeded) "Private diagnostics saved. Nothing was uploaded."
-                    else "Diagnostics export failed. The destination may contain an incomplete archive.",
+                    getString(if (succeeded) R.string.diag_saved else R.string.diag_failed),
                 )
             }
         }
@@ -991,13 +995,13 @@ open class KartPadChooserActivity : Activity() {
             icon.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         fun update(status: String, actionTitle: String, metadata: String, primary: Boolean) {
-            badge.text = when (status) {
-                "CURRENT GAME · PAUSED" -> "Paused"
-                "NEXT LAUNCH" -> "Next launch"
-                "READY TO PLAY" -> "Ready to play"
-                "BASE GAME REQUIRED" -> "Import Mario Kart Wii first"
-                else -> "Setup needed"
-            }
+            badge.text = context.getString(when (status) {
+                "CURRENT GAME · PAUSED" -> R.string.mode_badge_paused
+                "NEXT LAUNCH" -> R.string.mode_badge_next
+                "READY TO PLAY" -> R.string.mode_badge_ready
+                "BASE GAME REQUIRED" -> R.string.mode_badge_base_required
+                else -> R.string.mode_badge_setup
+            })
             action.text = "$actionTitle  →"
             action.setTextColor(Color.WHITE)
             action.background = GradientDrawable().apply {
