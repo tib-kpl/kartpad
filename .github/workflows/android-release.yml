@@ -10,6 +10,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish a release (off = keep the APK as a build artifact only)"
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -116,12 +121,20 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
           KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
         run: scripts/ci-sign-android.sh
+      - name: Keep the APK as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kartpad-apk
+          path: dist/*.apk
+          retention-days: 7
       - name: Publish to the release
+        if: github.event_name != 'workflow_dispatch' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/ci-publish-android.sh
 
   macos:
+    if: github.event_name != 'workflow_dispatch' || inputs.publish
     runs-on: macos-15
     timeout-minutes: 120
     steps:
