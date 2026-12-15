@@ -122,7 +122,8 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KARTPAD_ANDROID_PASSWORD }}
           KARTPAD_ANDROID_ALLOW_GAME_PACK: ${{ hashFiles('android/bundled-pack.txt') != '' && '1' || '0' }}
         run: scripts/ci-sign-android.sh
-      - name: Keep the APK as an artifact
+      - name: Keep the APK as an artifact (manual build without publishing only)
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
         uses: actions/upload-artifact@v4
         with:
           name: kartpad-apk
