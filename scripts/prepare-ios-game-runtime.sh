@@ -36,7 +36,11 @@ if [[ "${without_translation}" == "1" && "${prepare_only}" != "1" ]]; then
   exit 64
 fi
 
-if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
+# Staging the Android runtime (prepare-only, no translation) needs no Apple tools,
+# so it also runs on a Linux CI host.
+if [[ "${KARTPAD_PREPARE_PLATFORM:-}" == android && "${prepare_only}" == 1 && "${without_translation}" == 1 ]]; then
+  :
+elif [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   echo "ERROR: the iOS game-runtime build requires arm64 macOS" >&2
   exit 1
 fi

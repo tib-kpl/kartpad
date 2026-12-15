@@ -18,9 +18,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -eu
-          steps="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps | length] | add // 0')"
+          tag="v$(gh api "repos/$GITHUB_REPOSITORY/contents/version.json?ref=$HEAD_SHA" --jq '.content' | base64 --decode | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')-${HEAD_SHA::7}"
+          if gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | grep -q '\.apk$'; then
+            echo "The release $tag already has its APK: no retry needed."
+            exit 0
+          fi
+          steps="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[] | select(.conclusion=="failure") | .steps | length] | add // 0')"
           if [ "$steps" = 0 ]; then
             echo "No step ran (runner not acquired): re-running."
             gh run rerun "$RUN_ID" --failed -R "$GITHUB_REPOSITORY"

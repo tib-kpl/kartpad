@@ -16,7 +16,12 @@ pass() {
   echo "PASS: $*"
 }
 
-if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
+# KARTPAD_ANDROID_BUILD_ONLY=1 (CI on Linux): only the toolchain needed to build and
+# sign is checked; the emulator, system images and AVDs are for device testing.
+build_only="${KARTPAD_ANDROID_BUILD_ONLY:-0}"
+if [[ "$build_only" == 1 ]]; then
+  pass "build-only host ($(uname -s) $(uname -m))"
+elif [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   fail "A0 currently requires an Apple Silicon macOS host"
 else
   pass "Apple Silicon host ($(sw_vers -productVersion))"
@@ -42,6 +47,9 @@ fi
 require_file() {
   local description="$1"
   local path="$2"
+  if [[ "$build_only" == 1 && "$description" =~ ^(sdkmanager|adb|emulator|AVD|system-images) ]]; then
+    return
+  fi
   if [[ -x "$path" || -f "$path" ]]; then
     pass "$description"
   else
@@ -52,6 +60,9 @@ require_file() {
 require_directory() {
   local description="$1"
   local path="$2"
+  if [[ "$build_only" == 1 && "$description" =~ ^(sdkmanager|adb|emulator|AVD|system-images) ]]; then
+    return
+  fi
   if [[ -d "$path" ]]; then
     pass "$description"
   else
