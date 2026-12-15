@@ -193,6 +193,7 @@ class KartPadActivity : SDLActivity() {
             if (!identityStartupChecked) {
                 KartPadPrivateServerSettings.configureLaunch(this)
                 KartPadCountrySetting.configureLaunch(this)
+                KartPadGameLanguage.configureLaunch(this)
                 KartPadGpuDriverSettings.configureLaunch(this)
             }
             configureDebugLocalWfcRoute()

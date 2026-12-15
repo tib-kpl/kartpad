@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_language_title">Game language</string>
+    <string name="game_language_label">Game language:</string>
+    <string name="game_language_desc">Game language: %1$s</string>
+    <string name="game_language_automatic">Same as KartPad</string>
+    <string name="game_language_saved">Game language saved. It applies the next time the game starts; fully close KartPad from Recents first if a game is paused.</string>
+</resources>
