@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gpu_active_e92c"> (actif)</string>
+    <string name="gpu_active_e92c">" (actif)"</string>
     <string name="gpu_add_driver_0ad4">Ajouter un pilote…</string>
     <string name="gpu_add_manage_98a1">Ajouter / Gérer…</string>
     <string name="gpu_back_b52b">Retour</string>

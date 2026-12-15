@@ -25,7 +25,7 @@
     <string name="gm_all_shader_caches_are_already_f1ab">All shader caches are already empty.</string>
     <string name="gm_all_sizes_762d">All sizes: %1$s%%</string>
     <string name="gm_allow_one_physical_button_to_38cd">Allow one physical button to perform multiple game actions</string>
-    <string name="gm_and_mipmaps_2e94"> and %1$s mipmaps</string>
+    <string name="gm_and_mipmaps_2e94">" and %1$s mipmaps"</string>
     <string name="gm_app_icon_f54c">App Icon</string>
     <string name="gm_apply_or_cancel_the_pending_4296">Apply or cancel the pending data change first.</string>
     <string name="gm_asks_android_for_steady_clocks_21c4">Asks Android for steady clocks over long sessions instead of burst-then-throttle.</string>
@@ -48,7 +48,7 @@
     <string name="gm_cc_feather_71f7">200cc Feather</string>
     <string name="gm_change_icon_f2bb">Change Icon</string>
     <string name="gm_change_the_app_icon_254e">Change the App Icon?</string>
-    <string name="gm_changes_are_staged_for_the_97bb"> Changes are staged for the next game restart.</string>
+    <string name="gm_changes_are_staged_for_the_97bb">" Changes are staged for the next game restart."</string>
     <string name="gm_character_fixes_for_snapdragon_phones_facb">Character fixes for Snapdragon phones</string>
     <string name="gm_character_graphics_test_ef26">Character Graphics Test…</string>
     <string name="gm_character_tests_for_snapdragon_phones_15bf">Character tests for Snapdragon phones. Try GPU Driver first.</string>
@@ -212,7 +212,7 @@
     <string name="gm_mii_is_linked_to_a_463b">Mii Is Linked to a License</string>
     <string name="gm_mii_link_not_scheduled_dea6">Mii Link Not Scheduled</string>
     <string name="gm_miis_could_not_be_read_7332">Miis Could Not Be Read</string>
-    <string name="gm_mipmaps_0063"> (+%1$s mipmaps)</string>
+    <string name="gm_mipmaps_0063">" (+%1$s mipmaps)"</string>
     <string name="gm_mod_added_cd49">Mod Added</string>
     <string name="gm_mod_not_added_d43c">Mod Not Added</string>
     <string name="gm_mod_not_removed_3abe">Mod Not Removed</string>
@@ -250,7 +250,7 @@
     <string name="gm_no_valid_original_save_is_a3af">No valid Original save is available.</string>
     <string name="gm_no_valid_save_is_available_97ed">No valid %1$s save is available for export. You can restore a compatible backup here.</string>
     <string name="gm_none_of_the_files_were_338d">None of the files were .brstm music.</string>
-    <string name="gm_not_added_1b7d"> Not added: %1$s</string>
+    <string name="gm_not_added_1b7d">" Not added: %1$s"</string>
     <string name="gm_not_enough_free_storage_to_0248">Not enough free storage to finish importing the mod. Free some space and try again. Existing mods, music, and saves are unchanged.</string>
     <string name="gm_not_enough_free_storage_to_23bb">Not enough free storage to finish importing. Free some space and try again. Existing files and saves are unchanged.</string>
     <string name="gm_not_now_b1e5">Not Now</string>
@@ -316,8 +316,8 @@
     <string name="gm_reset_touch_control_layout_ee14">Reset touch control layout</string>
     <string name="gm_restart_kartpad_to_apply_the_145c">Restart KartPad to apply the game-data change and choose Original Mario Kart Wii or Retro Rewind.</string>
     <string name="gm_restart_kartpad_to_hear_retro_ae01">Restart KartPad to hear Retro Rewind\'s own music.</string>
-    <string name="gm_restart_kartpad_to_hear_the_a624"> Restart KartPad to hear the new music.</string>
-    <string name="gm_restart_kartpad_to_load_the_0d22"> Restart KartPad to load the new textures.</string>
+    <string name="gm_restart_kartpad_to_hear_the_a624">" Restart KartPad to hear the new music."</string>
+    <string name="gm_restart_kartpad_to_load_the_0d22">" Restart KartPad to load the new textures."</string>
     <string name="gm_restart_kartpad_to_return_to_a3ce">Restart KartPad to return to standard Retro Rewind assets.</string>
     <string name="gm_restart_kartpad_to_return_to_d751">Restart KartPad to return to standard textures.</string>
     <string name="gm_restart_now_84c0">Restart Now</string>
@@ -461,7 +461,7 @@
     <string name="gm_the_wiicompiled_graphics_beta_closed_4518">The WiiCompiled graphics beta closed twice while starting, so KartPad is using Classic graphics. You can try the beta again in Speed &amp; Graphics → Graphics Engine.</string>
     <string name="gm_thermal_resolution_scaling_48a1">Thermal Resolution Scaling</string>
     <string name="gm_this_intentionally_closes_kartpad_to_3354">This intentionally closes KartPad to test crash reporting. Finish your race first. Reopen KartPad afterward and export the test session. Unsaved progress may be lost.</string>
-    <string name="gm_this_license_lists_saved_ghosts_d81e">This license lists %1$s saved ghosts, but they could not be exported. </string>
+    <string name="gm_this_license_lists_saved_ghosts_d81e">"This license lists %1$s saved ghosts, but they could not be exported. "</string>
     <string name="gm_this_license_s_mii_is_fcab">This license\'s Mii is missing. The game can show Player even when the saved name is correct. Choose a Mii to repair the link; your progress and friend code are kept.</string>
     <string name="gm_this_mod_will_be_removed_0436">This mod will be removed. Retro Rewind music and saves are not affected.</string>
     <string name="gm_this_original_license_has_no_51a7">This Original license has no saved personal-best or downloaded ghosts. Choose the license used for your time trial. Retro Rewind ghosts are not supported here, including Wii courses played in Retro.</string>
@@ -479,7 +479,7 @@
     <string name="gm_transfer_full_profile_a7b8">Transfer Full Profile</string>
     <string name="gm_turn_off_17a3">Turn Off</string>
     <string name="gm_turn_on_recenter_a4fd">Turn On &amp; Recenter</string>
-    <string name="gm_turn_on_use_hd_texture_6684"> Turn on \"Use HD texture replacements\" (or tap Enable &amp; Restart below) to use them.</string>
+    <string name="gm_turn_on_use_hd_texture_6684">" Turn on \"Use HD texture replacements\" (or tap Enable &amp; Restart below) to use them."</string>
     <string name="gm_unassigned_7afe">%1$s — unassigned</string>
     <string name="gm_unavailable_on_this_device_1d48">Unavailable on this device</string>
     <string name="gm_unknown_bc78">Unknown</string>
@@ -504,7 +504,7 @@
     <string name="gm_when_this_is_off_everything_cca4">When this is off, everything plays at full volume. Turn it on to lower or mute the music, the game sounds, or both.</string>
     <string name="gm_will_be_removed_0a9c">%1$s will be removed.</string>
     <string name="gm_your_flag_and_globe_position_cbd2">Your flag and globe position change after KartPad restarts. Saves, ghosts and friends stay.</string>
-    <string name="gm_your_save_has_not_been_13dd"> Your save has not been changed.</string>
+    <string name="gm_your_save_has_not_been_13dd">" Your save has not been changed."</string>
     <string name="option_size_small">Small</string>
     <string name="option_size_medium">Medium</string>
     <string name="option_size_large">Large</string>

@@ -25,8 +25,8 @@
     <string name="launcher_next_save_failed">Le choix pour le prochain lancement n\'a pas pu être enregistré.</string>
     <string name="pack_title_update">Ce KartPad a besoin d\'un nouveau pack de jeu</string>
     <string name="pack_title_add">Ajouter votre pack de jeu</string>
-    <string name="pack_msg_update_prefix">Cette mise à jour a changé la façon dont KartPad charge le jeu : votre pack de jeu actuel n\'est plus compatible. </string>
-    <string name="pack_msg_add_prefix">KartPad n\'inclut pas le jeu. </string>
+    <string name="pack_msg_update_prefix">"Cette mise à jour a changé la façon dont KartPad charge le jeu : votre pack de jeu actuel n\'est plus compatible. "</string>
+    <string name="pack_msg_add_prefix">"KartPad n\'inclut pas le jeu. "</string>
     <string name="pack_msg_body">Sur un ordinateur Windows, Mac ou Linux, utilisez PadMint pour construire un pack de jeu à partir de votre propre disque Mario Kart Wii, copiez le fichier sur cet appareil, puis choisissez-le ici. KartPad ne redemande un pack que si une mise à jour en exige un nouveau.</string>
     <string name="pack_get_padmint">Obtenir PadMint</string>
     <string name="pack_choose_file">Choisir le fichier</string>

@@ -26,8 +26,8 @@
     <string name="launcher_next_save_failed">The next-launch choice could not be saved.</string>
     <string name="pack_title_update">This KartPad needs a new game pack</string>
     <string name="pack_title_add">Add your game pack</string>
-    <string name="pack_msg_update_prefix">This update changed how KartPad loads the game, so your current game pack no longer fits. </string>
-    <string name="pack_msg_add_prefix">KartPad does not include the game. </string>
+    <string name="pack_msg_update_prefix">"This update changed how KartPad loads the game, so your current game pack no longer fits. "</string>
+    <string name="pack_msg_add_prefix">"KartPad does not include the game. "</string>
     <string name="pack_msg_body">On a Windows, Mac or Linux computer, use PadMint to build a game pack from your own Mario Kart Wii disc, copy the file to this device, then choose it here. KartPad asks again only when an update needs a new game pack.</string>
     <string name="pack_get_padmint">Get PadMint</string>
     <string name="pack_choose_file">Choose file</string>

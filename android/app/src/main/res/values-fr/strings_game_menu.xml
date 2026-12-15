@@ -25,7 +25,7 @@
     <string name="gm_all_shader_caches_are_already_f1ab">Tous les caches de shaders sont déjà vides.</string>
     <string name="gm_all_sizes_762d">Toutes les tailles : %1$s %%</string>
     <string name="gm_allow_one_physical_button_to_38cd">Permettre à un bouton physique d\'effectuer plusieurs actions du jeu</string>
-    <string name="gm_and_mipmaps_2e94"> et %1$s mipmaps</string>
+    <string name="gm_and_mipmaps_2e94">" et %1$s mipmaps"</string>
     <string name="gm_app_icon_f54c">Icône de l\'app</string>
     <string name="gm_apply_or_cancel_the_pending_4296">Appliquez ou annulez d\'abord la modification de données en attente.</string>
     <string name="gm_asks_android_for_steady_clocks_21c4">Demande à Android des fréquences stables sur de longues sessions, au lieu de pics suivis de limitations.</string>
@@ -48,7 +48,7 @@
     <string name="gm_cc_feather_71f7">200cc Plume</string>
     <string name="gm_change_icon_f2bb">Changer l\'icône</string>
     <string name="gm_change_the_app_icon_254e">Changer l\'icône de l\'app ?</string>
-    <string name="gm_changes_are_staged_for_the_97bb"> Les modifications sont préparées pour le prochain redémarrage du jeu.</string>
+    <string name="gm_changes_are_staged_for_the_97bb">" Les modifications sont préparées pour le prochain redémarrage du jeu."</string>
     <string name="gm_character_fixes_for_snapdragon_phones_facb">Correctifs des personnages pour les téléphones Snapdragon</string>
     <string name="gm_character_graphics_test_ef26">Test des graphismes des personnages…</string>
     <string name="gm_character_tests_for_snapdragon_phones_15bf">Tests des personnages pour les téléphones Snapdragon. Essayez d\'abord le pilote GPU.</string>
@@ -212,7 +212,7 @@
     <string name="gm_mii_is_linked_to_a_463b">Le Mii est lié à une licence</string>
     <string name="gm_mii_link_not_scheduled_dea6">Lien du Mii non programmé</string>
     <string name="gm_miis_could_not_be_read_7332">Les Mii n\'ont pas pu être lus</string>
-    <string name="gm_mipmaps_0063"> (+%1$s mipmaps)</string>
+    <string name="gm_mipmaps_0063">" (+%1$s mipmaps)"</string>
     <string name="gm_mod_added_cd49">Mod ajouté</string>
     <string name="gm_mod_not_added_d43c">Mod non ajouté</string>
     <string name="gm_mod_not_removed_3abe">Mod non supprimé</string>
@@ -250,7 +250,7 @@
     <string name="gm_no_valid_original_save_is_a3af">Aucune sauvegarde originale valide n\'est disponible.</string>
     <string name="gm_no_valid_save_is_available_97ed">Aucune sauvegarde %1$s valide n\'est disponible pour l\'export. Vous pouvez restaurer ici une copie de secours compatible.</string>
     <string name="gm_none_of_the_files_were_338d">Aucun des fichiers n\'était de la musique .brstm.</string>
-    <string name="gm_not_added_1b7d"> Non ajouté : %1$s</string>
+    <string name="gm_not_added_1b7d">" Non ajouté : %1$s"</string>
     <string name="gm_not_enough_free_storage_to_0248">Pas assez d\'espace de stockage pour terminer l\'import du mod. Libérez de l\'espace et réessayez. Les mods, la musique et les sauvegardes existants sont inchangés.</string>
     <string name="gm_not_enough_free_storage_to_23bb">Pas assez d\'espace de stockage pour terminer l\'import. Libérez de l\'espace et réessayez. Les fichiers et sauvegardes existants sont inchangés.</string>
     <string name="gm_not_now_b1e5">Plus tard</string>
@@ -316,8 +316,8 @@
     <string name="gm_reset_touch_control_layout_ee14">Réinitialiser la disposition des commandes tactiles</string>
     <string name="gm_restart_kartpad_to_apply_the_145c">Redémarrez KartPad pour appliquer la modification des données du jeu et choisir Mario Kart Wii original ou Retro Rewind.</string>
     <string name="gm_restart_kartpad_to_hear_retro_ae01">Redémarrez KartPad pour entendre la musique d\'origine de Retro Rewind.</string>
-    <string name="gm_restart_kartpad_to_hear_the_a624"> Redémarrez KartPad pour entendre la nouvelle musique.</string>
-    <string name="gm_restart_kartpad_to_load_the_0d22"> Redémarrez KartPad pour charger les nouvelles textures.</string>
+    <string name="gm_restart_kartpad_to_hear_the_a624">" Redémarrez KartPad pour entendre la nouvelle musique."</string>
+    <string name="gm_restart_kartpad_to_load_the_0d22">" Redémarrez KartPad pour charger les nouvelles textures."</string>
     <string name="gm_restart_kartpad_to_return_to_a3ce">Redémarrez KartPad pour revenir aux ressources standard de Retro Rewind.</string>
     <string name="gm_restart_kartpad_to_return_to_d751">Redémarrez KartPad pour revenir aux textures standard.</string>
     <string name="gm_restart_now_84c0">Redémarrer maintenant</string>
@@ -461,7 +461,7 @@
     <string name="gm_the_wiicompiled_graphics_beta_closed_4518">La bêta des graphismes WiiCompiled s\'est fermée deux fois au démarrage : KartPad utilise donc les graphismes classiques. Vous pouvez réessayer la bêta dans Vitesse et graphismes → Moteur graphique.</string>
     <string name="gm_thermal_resolution_scaling_48a1">Réduction de résolution thermique</string>
     <string name="gm_this_intentionally_closes_kartpad_to_3354">Cela ferme volontairement KartPad pour tester le signalement des plantages. Terminez d\'abord votre course. Rouvrez ensuite KartPad et exportez la session de test. La progression non enregistrée peut être perdue.</string>
-    <string name="gm_this_license_lists_saved_ghosts_d81e">Cette licence indique %1$s fantômes enregistrés, mais ils n\'ont pas pu être exportés. </string>
+    <string name="gm_this_license_lists_saved_ghosts_d81e">"Cette licence indique %1$s fantômes enregistrés, mais ils n\'ont pas pu être exportés. "</string>
     <string name="gm_this_license_s_mii_is_fcab">Le Mii de cette licence est introuvable. Le jeu peut afficher « Player » même si le nom enregistré est correct. Choisissez un Mii pour réparer le lien ; votre progression et votre code ami sont conservés.</string>
     <string name="gm_this_mod_will_be_removed_0436">Ce mod sera supprimé. La musique et les sauvegardes de Retro Rewind ne sont pas affectées.</string>
     <string name="gm_this_original_license_has_no_51a7">Cette licence originale n\'a aucun fantôme personnel ou téléchargé enregistré. Choisissez la licence utilisée pour votre contre-la-montre. Les fantômes Retro Rewind ne sont pas pris en charge ici, y compris les circuits Wii joués dans Retro.</string>
@@ -479,7 +479,7 @@
     <string name="gm_transfer_full_profile_a7b8">Transférer le profil complet</string>
     <string name="gm_turn_off_17a3">Désactiver</string>
     <string name="gm_turn_on_recenter_a4fd">Activer et recentrer</string>
-    <string name="gm_turn_on_use_hd_texture_6684"> Activez « Utiliser les remplacements de textures HD » (ou touchez Activer et redémarrer ci-dessous) pour les utiliser.</string>
+    <string name="gm_turn_on_use_hd_texture_6684">" Activez « Utiliser les remplacements de textures HD » (ou touchez Activer et redémarrer ci-dessous) pour les utiliser."</string>
     <string name="gm_unassigned_7afe">%1$s — non attribuée</string>
     <string name="gm_unavailable_on_this_device_1d48">Indisponible sur cet appareil</string>
     <string name="gm_unknown_bc78">Inconnu</string>
@@ -504,7 +504,7 @@
     <string name="gm_when_this_is_off_everything_cca4">Quand ce réglage est désactivé, tout est lu à plein volume. Activez-le pour baisser ou couper la musique, les sons du jeu, ou les deux.</string>
     <string name="gm_will_be_removed_0a9c">%1$s sera supprimé.</string>
     <string name="gm_your_flag_and_globe_position_cbd2">Votre drapeau et votre position sur le globe changent après le redémarrage de KartPad. Les sauvegardes, fantômes et amis sont conservés.</string>
-    <string name="gm_your_save_has_not_been_13dd"> Votre sauvegarde n\'a pas été modifiée.</string>
+    <string name="gm_your_save_has_not_been_13dd">" Votre sauvegarde n\'a pas été modifiée."</string>
     <string name="option_size_small">Petit</string>
     <string name="option_size_medium">Moyen</string>
     <string name="option_size_large">Grand</string>
