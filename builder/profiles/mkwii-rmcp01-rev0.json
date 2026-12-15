@@ -67,7 +67,7 @@
       {"function": "func_802289DC.cpp", "script": "scripts/inject-mkw-texture-link-guard.py"}
     ],
     "expectedGeneratedFunctions": 29637,
-    "expectedBaseFunctions": 29063,
+    "expectedBaseFunctions": 29062,
     "expectedRetroFunctions": 4040
   },
   "retroRewind": {
