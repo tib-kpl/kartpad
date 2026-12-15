@@ -94,6 +94,15 @@ jobs:
         env:
           KARTPAD_ANDROID_PACKAGE_FORMAT: aab
         run: scripts/build-android-app.sh build/android-app
+      - name: Diagnose a failed build
+        if: failure()
+        run: |
+          source scripts/android-toolchain-versions.sh
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          readelf="$sdk/ndk/$KARTPAD_ANDROID_NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin/llvm-readelf"
+          ls -la "$readelf" || true
+          "$readelf" -h build/dolphin-android-discio-build/kartpad-android-discio-probe | head -20 || true
+          which rg; rg --version | head -1
       - name: Sign and audit the APK
         env:
           KEYSTORE_B64: ${{ secrets.KARTPAD_ANDROID_KEYSTORE_B64 }}
