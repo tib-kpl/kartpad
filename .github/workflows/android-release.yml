@@ -98,6 +98,7 @@ jobs:
         env:
           KARTPAD_ANDROID_PACKAGE_FORMAT: aab
           KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_BUILD_WIICOMPILED: '1'
         run: scripts/build-android-app.sh build/android-app
       - name: Diagnose a failed build
         if: failure()
@@ -159,6 +160,7 @@ jobs:
         env:
           KARTPAD_ANDROID_PACKAGE_FORMAT: aab
           KARTPAD_ANDROID_ALLOW_GAME_PACK: '1'
+          KARTPAD_ANDROID_BUILD_WIICOMPILED: '1'
         run: scripts/build-android-app.sh build/android-app
       - name: Sign and audit the APK
         env:

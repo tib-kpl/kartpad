@@ -90,6 +90,15 @@ if [[ -n "$bundled_pack" ]]; then
   echo "Built-in game pack: $bundled_pack"
 fi
 
+# The WiiCompiled 0.9 graphics layer as a second runtime (Display > Graphics Engine), built
+# from the same prepared runtime and pack fingerprint so one game pack serves both.
+wiicompiled_args=()
+if [[ "${KARTPAD_ANDROID_BUILD_WIICOMPILED:-0}" == 1 ]]; then
+  "$repo_root/scripts/build-android-wiicompiled-runtime.sh" \
+    "$runtime_source" "$stage/wiicompiled" "$pack_fingerprint"
+  wiicompiled_args=(-PkartpadWiiCompiledRuntime="$stage/wiicompiled")
+fi
+
 "$repo_root/android/gradlew" --project-dir "$repo_root/android" --no-daemon \
   -PkartpadGamePackApp=true \
   -PkartpadPackFingerprint="$pack_fingerprint" \
@@ -97,6 +106,7 @@ fi
   -PkartpadAndroidNativeTarget=KartPadDual \
   -PkartpadDiscIoJniRoot="$discio_jni_root" \
   ${bundled_args[@]+"${bundled_args[@]}"} \
+  ${wiicompiled_args[@]+"${wiicompiled_args[@]}"} \
   ":app:$package_task"
 
 [[ -f "$package_path" ]] || { echo "ERROR: Gradle did not produce $package_path" >&2; exit 1; }
