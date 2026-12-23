@@ -21,13 +21,14 @@ class KartPadGameDataActivity : Activity() {
     private lateinit var importFolderButton: Button
     private lateinit var importZipButton: Button
     private lateinit var removeButton: Button
+    private lateinit var storageButton: Button
     private lateinit var progress: ProgressBar
     private val worker = Executors.newSingleThreadExecutor()
     private var changed = false
     private var automaticActionConsumed = false
 
     override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+        super.attachBaseContext(KartPadStorageLocation.wrap(KartPadLanguage.wrap(newBase)))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +41,7 @@ class KartPadGameDataActivity : Activity() {
         importFolderButton.setOnClickListener { chooseExtractedFolder() }
         importZipButton.setOnClickListener { chooseZip() }
         removeButton.setOnClickListener { confirmRemoval() }
+        storageButton.setOnClickListener { chooseStorage() }
         refreshStatus()
         val action = intent.getStringExtra(EXTRA_ACTION)
         if (!automaticActionConsumed && action != null) {
@@ -270,6 +272,58 @@ class KartPadGameDataActivity : Activity() {
             .show()
     }
 
+    // Private storage, or the app folder of internal storage or an SD card; stored files move along.
+    private fun chooseStorage() {
+        val volumes = KartPadStorageLocation.volumes(this) { kind ->
+            getString(
+                when (kind) {
+                    0 -> R.string.gd_private_app_storage_default_a7d3
+                    1 -> R.string.gd_app_folder_internal_storage_1f96
+                    else -> R.string.gd_app_folder_sd_card_c30b
+                },
+            )
+        }
+        val current = filesDir.absolutePath
+        val items = volumes.map {
+            val free = if (it.freeBytes < 0) "" else "  -  " + getString(R.string.gd_gb_free_e5a8, it.freeBytes / 1e9)
+            it.label + free + (if (it.directory.absolutePath == current) "  *" else "") + "\n" + it.directory.absolutePath
+        }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.gd_storage_location_5c2e))
+            .setItems(items) { _, which ->
+                val target = volumes[which].directory
+                if (target.absolutePath == current) return@setItems
+                setWorking(true, getString(R.string.gd_moving_game_data_2b64))
+                worker.execute {
+                    val error = runCatching {
+                        KartPadStorageLocation.choose(this, target) { name -> runOnUiThread { status.text = name } }
+                    }.exceptionOrNull()
+                    runOnUiThread {
+                        if (isDestroyed) return@runOnUiThread
+                        changed = true
+                        setResult(RESULT_OK)
+                        setWorking(false, "")
+                        refreshStatus()
+                        if (error != null) {
+                            AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.gd_storage_location_5c2e))
+                                .setMessage(safeError(error, getString(R.string.gd_the_game_data_could_not_be_moved_90e2)))
+                                .setPositiveButton(getString(R.string.gd_back_b52b), null)
+                                .show()
+                        } else {
+                            AlertDialog.Builder(this)
+                                .setTitle(getString(R.string.gd_storage_location_5c2e))
+                                .setMessage(getString(R.string.gd_restart_kartpad_to_use_the_new_storage_41ab))
+                                .setPositiveButton(getString(R.string.gd_done_e9b4)) { _, _ -> finishWithResult() }
+                                .show()
+                        }
+                    }
+                }
+            }
+            .setNegativeButton(getString(R.string.gd_cancel_77df), null)
+            .show()
+    }
+
     private fun refreshStatus() {
         val pending = KartPadGameDataStorage.removalScheduled(filesDir)
         val error = KartPadGameDataStorage.validationError(filesDir)
@@ -288,6 +342,7 @@ class KartPadGameDataActivity : Activity() {
         importButton.isEnabled = !working && BuildConfig.DISC_IMAGE_IMPORT
         importFolderButton.isEnabled = !working
         importZipButton.isEnabled = !working
+        storageButton.isEnabled = !working
         removeButton.isEnabled = !working && KartPadGameDataStorage.validationError(filesDir) == null
         status.text = message
     }
@@ -352,6 +407,11 @@ class KartPadGameDataActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, dp(8))
         })
+        storageButton = Button(this).apply {
+            text = getString(R.string.gd_storage_location_5c2e)
+            contentDescription = getString(R.string.gd_choose_where_game_data_is_stored_8d41)
+        }
+        column.addView(storageButton)
         removeButton = Button(this).apply {
             text = getString(R.string.gd_remove_stored_game_data_63c3)
             contentDescription = getString(R.string.gd_remove_stored_game_data_without_b1d3)

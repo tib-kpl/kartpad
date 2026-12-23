@@ -34,7 +34,7 @@ object KartPadGamePack {
     // decides whether this app version can load it.
     fun file(context: Context) =
         if (bundled) File(context.applicationInfo.nativeLibraryDir, "libkartpad_game.so")
-        else File(context.filesDir, "gamepack/libkartpad_game.so")
+        else File(KartPadStorageLocation.privateFilesDir(context), "gamepack/libkartpad_game.so")
 
     private fun fingerprintFile(pack: File) = File(pack.path + ".fingerprint")
 
@@ -60,7 +60,7 @@ object KartPadGamePack {
     /** The ready-to-play app needs no imported pack: free the space an earlier one took. */
     fun removeImportedPack(context: Context) {
         if (!bundled) return
-        val folder = File(context.applicationContext.filesDir, "gamepack")
+        val folder = File(KartPadStorageLocation.privateFilesDir(context), "gamepack")
         if (folder.isDirectory) importer.execute { folder.deleteRecursively() }
     }
 

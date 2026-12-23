@@ -42,4 +42,13 @@
     <string name="gd_to_read_a_disc_image_3b11">Pour lire une image disque, KartPad a besoin de la clé commune de 16 octets de votre propre Wii, enregistrée sous common-key.bin (par exemple depuis une sauvegarde NAND BootMii). La plupart des gens ne l\'ont pas, et KartPad ne peut pas la fournir.\n\nPlus simple : dans Dolphin sur un ordinateur, faites un clic droit sur Mario Kart Wii, choisissez Propriétés, puis Système de fichiers, faites un clic droit sur le disque et choisissez Extraire tout le disque. Copiez ce dossier (ou son zip) sur ce téléphone et importez-le ici. Aucune clé nécessaire.</string>
     <string name="gd_undo_39fc">Annuler la suppression</string>
     <string name="gd_use_extracted_folder_2ca0">Utiliser le dossier extrait…</string>
+    <string name="gd_storage_location_5c2e">Emplacement de stockage…</string>
+    <string name="gd_choose_where_game_data_is_stored_8d41">Choisir où stocker les données du jeu : stockage privé de l\'appli, ou dossier de l\'appli sur le stockage interne ou une carte SD</string>
+    <string name="gd_private_app_storage_default_a7d3">Stockage privé de l\'appli (par défaut)</string>
+    <string name="gd_app_folder_internal_storage_1f96">Dossier de l\'appli, stockage interne</string>
+    <string name="gd_app_folder_sd_card_c30b">Dossier de l\'appli, carte SD</string>
+    <string name="gd_gb_free_e5a8">%1$.1f Go libres</string>
+    <string name="gd_moving_game_data_2b64">Déplacement des données du jeu…</string>
+    <string name="gd_the_game_data_could_not_be_moved_90e2">Les données du jeu n\'ont pas pu être déplacées. Rien n\'a changé ; libérez de la place et réessayez.</string>
+    <string name="gd_restart_kartpad_to_use_the_new_storage_41ab">Les données du jeu sont maintenant dans le stockage choisi. Redémarrez KartPad pour l\'utiliser.</string>
 </resources>

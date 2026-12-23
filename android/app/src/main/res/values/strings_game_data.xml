@@ -42,4 +42,13 @@
     <string name="gd_to_read_a_disc_image_3b11">To read a disc image, KartPad needs the 16-byte common key from your own Wii, saved as common-key.bin (for example from a BootMii NAND backup). Most people don\'t have it, and KartPad can\'t provide it.\n\nEasier: in Dolphin on a computer, right-click Mario Kart Wii, choose Properties, then Filesystem, right-click the disc and choose Extract Entire Disc. Copy that folder (or a zip of it) to this phone and import it here. No key needed.</string>
     <string name="gd_undo_39fc">Undo</string>
     <string name="gd_use_extracted_folder_2ca0">Use Extracted Folder…</string>
+    <string name="gd_storage_location_5c2e">Storage Location…</string>
+    <string name="gd_choose_where_game_data_is_stored_8d41">Choose where game data is stored: private app storage, or the app folder on internal storage or an SD card</string>
+    <string name="gd_private_app_storage_default_a7d3">Private app storage (default)</string>
+    <string name="gd_app_folder_internal_storage_1f96">App folder, internal storage</string>
+    <string name="gd_app_folder_sd_card_c30b">App folder, SD card</string>
+    <string name="gd_gb_free_e5a8">%1$.1f GB free</string>
+    <string name="gd_moving_game_data_2b64">Moving game data…</string>
+    <string name="gd_the_game_data_could_not_be_moved_90e2">The game data could not be moved. Nothing was changed; free some space and retry.</string>
+    <string name="gd_restart_kartpad_to_use_the_new_storage_41ab">Game data now lives in the chosen storage. Restart KartPad to use it.</string>
 </resources>

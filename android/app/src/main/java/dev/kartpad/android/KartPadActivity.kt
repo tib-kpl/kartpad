@@ -46,6 +46,10 @@ import org.libsdl.app.SDLActivity
 import org.libsdl.app.SDLSurface
 
 class KartPadActivity : SDLActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(KartPadStorageLocation.wrap(newBase))
+    }
+
     private lateinit var kartPadOverlay: KartPadOverlayView
     private lateinit var menuButton: Button
     private lateinit var editorBar: LinearLayout

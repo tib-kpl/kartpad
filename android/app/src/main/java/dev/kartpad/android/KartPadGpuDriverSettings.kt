@@ -52,7 +52,7 @@ internal object KartPadGpuDriverSettings {
     private data class Driver(val dir: File, val name: String, val library: String, val details: String)
 
     private fun preferences(context: Context) = context.getSharedPreferences("kartpad_gpu_driver", Context.MODE_PRIVATE)
-    private fun driversDir(context: Context) = File(File(context.filesDir, "KartPad"), "gpu_drivers")
+    private fun driversDir(context: Context) = File(File(KartPadStorageLocation.privateFilesDir(context), "KartPad"), "gpu_drivers")
     private fun hooksDir(context: Context) = File(driversDir(context), "hooks")
     private fun startsFile(context: Context) = File(driversDir(context), "starts")
     private fun statusFile(context: Context) = File(driversDir(context), "last-status")

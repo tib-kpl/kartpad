@@ -58,7 +58,7 @@ open class KartPadChooserActivity : Activity() {
     private val racingRed get() = if (darkMode) Color.rgb(255, 51, 66) else Color.rgb(204, 9, 31)
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+        super.attachBaseContext(KartPadStorageLocation.wrap(KartPadLanguage.wrap(newBase)))
     }
 
     private fun rebuildContent() {

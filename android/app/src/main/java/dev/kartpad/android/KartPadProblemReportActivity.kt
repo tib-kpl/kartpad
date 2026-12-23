@@ -48,7 +48,7 @@ class KartPadProblemReportActivity : Activity() {
     private var logCheckGeneration = 0
 
     override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(KartPadLanguage.wrap(newBase))
+        super.attachBaseContext(KartPadStorageLocation.wrap(KartPadLanguage.wrap(newBase)))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
